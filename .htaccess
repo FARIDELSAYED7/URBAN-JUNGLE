@@ -1,0 +1,13 @@
+# Apache (XAMPP/MAMP) hardening for the coursework deployment.
+# The app runs from this folder, so keep source, SQL and docs private.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|database|docs|scripts|node_modules)/ - [F,L]
+    RewriteRule ^(README\.md|package\.json|package-lock\.json|tailwind\.config\.js)$ - [F,L]
+    RewriteRule (^|/)\. - [F,L]
+</IfModule>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,13 @@
+{
+  "name": "urban-jungle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Urban Jungle Plant Shop — CET214 full-stack coursework",
+  "scripts": {
+    "css:build": "tailwindcss -i ./assets/css/tailwind.src.css -o ./assets/css/tailwind.css --minify",
+    "css:watch": "tailwindcss -i ./assets/css/tailwind.src.css -o ./assets/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

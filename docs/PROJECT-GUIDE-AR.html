@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban Jungle — الدليل الكامل للمشروع</title>
+<style>
+    :root {
+        --green: #2f6b4f;
+        --green-dark: #285a43;
+        --green-soft: #e4ece7;
+        --navy: #17324d;
+        --bg: #f4f7f5;
+        --border: #d9e2dc;
+        --sand: #c49a52;
+        --text: #22303a;
+        --muted: #5e6e66;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "SF Arabic", "Geeza Pro", "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.9;
+        font-size: 16px;
+    }
+
+    a { color: var(--green); }
+
+    .hero {
+        background:
+            radial-gradient(900px 420px at 85% -10%, rgba(196, 154, 82, .22), transparent 65%),
+            radial-gradient(700px 380px at 10% 10%, rgba(47, 107, 79, .18), transparent 60%),
+            var(--navy);
+        color: #fff;
+        padding: clamp(34px, 6vw, 64px) 22px;
+    }
+
+    .hero__inner { max-width: 1080px; margin: 0 auto; }
+
+    .eyebrow {
+        display: inline-block;
+        font-size: .78rem;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: #a9c2b3;
+        border: 1px solid rgba(169, 194, 179, .35);
+        padding: 3px 12px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+    }
+
+    .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 4.4vw, 3.3rem);
+        line-height: 1.25;
+        font-weight: 700;
+    }
+
+    .hero p {
+        margin: 0;
+        max-width: 780px;
+        color: #dce7ee;
+        font-size: 1.02rem;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
+    .chip {
+        background: rgba(255, 255, 255, .1);
+        border: 1px solid rgba(255, 255, 255, .2);
+        color: #eef4f7;
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: .8rem;
+    }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 26px 18px 70px; }
+
+    .toc {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px 26px;
+        margin-bottom: 22px;
+        box-shadow: 0 10px 30px -24px rgba(23, 50, 77, .45);
+    }
+
+    .toc h2 { border: 0; margin: 0 0 10px; padding: 0; font-size: 1.15rem; }
+
+    .toc ol {
+        margin: 0;
+        padding-inline-start: 22px;
+        columns: 2;
+        column-gap: 32px;
+        font-size: .92rem;
+    }
+
+    .toc li { margin-bottom: 4px; break-inside: avoid; }
+
+    section {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 26px clamp(18px, 3vw, 30px);
+        margin: 20px 0;
+        box-shadow: 0 10px 30px -28px rgba(23, 50, 77, .4);
+    }
+
+    h2 {
+        color: var(--navy);
+        font-size: 1.5rem;
+        margin: 0 0 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+        line-height: 1.4;
+    }
+
+    h3 { color: var(--navy); font-size: 1.08rem; margin: 22px 0 8px; }
+    h4 { color: var(--green-dark); font-size: .98rem; margin: 16px 0 6px; }
+
+    p { margin: 8px 0; }
+
+    ul, ol { padding-inline-start: 24px; }
+    li { margin: 5px 0; }
+
+    code {
+        font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+        background: #eef3ef;
+        color: #1f4a36;
+        padding: 1px 6px;
+        border-radius: 6px;
+        font-size: .88em;
+        direction: ltr;
+        unicode-bidi: isolate;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    pre {
+        direction: ltr;
+        text-align: left;
+        background: var(--navy);
+        color: #e7eef4;
+        padding: 16px 18px;
+        border-radius: 12px;
+        overflow-x: auto;
+        line-height: 1.65;
+        font-size: .84rem;
+        font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+        margin: 12px 0;
+    }
+
+    pre code { background: transparent; color: inherit; padding: 0; white-space: pre; }
+
+    .table-wrap {
+        overflow-x: auto;
+        margin: 12px 0;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+
+    th, td {
+        border: 1px solid var(--border);
+        padding: 9px 11px;
+        vertical-align: top;
+        text-align: right;
+    }
+
+    th { background: #eef3ef; color: var(--navy); font-weight: 700; }
+    td code { white-space: normal; }
+
+    .file {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin: 14px 0;
+        background: #fbfdfb;
+    }
+
+    .file h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .file ul { margin: 0; padding-inline-start: 22px; }
+    .file li { margin: 4px 0; overflow-wrap: anywhere; }
+    .file strong { color: var(--navy); }
+
+    .tag {
+        font-size: .68rem;
+        letter-spacing: .04em;
+        background: var(--green-soft);
+        color: var(--green-dark);
+        border-radius: 999px;
+        padding: 2px 9px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .tag--navy { background: #e8eef4; color: var(--navy); }
+    .tag--sand { background: #fbf3e4; color: #7a5a1f; }
+
+    .note, .warn, .tip {
+        border-inline-start: 4px solid var(--green);
+        background: #eef6f1;
+        padding: 11px 15px;
+        border-radius: 10px;
+        margin: 14px 0;
+        font-size: .93rem;
+    }
+
+    .warn { border-inline-start-color: var(--sand); background: #fdf5e7; }
+    .tip { border-inline-start-color: var(--navy); background: #eef3f8; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .card {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        background: #fbfdfb;
+    }
+
+    .card h4 { margin-top: 0; }
+
+    .muted { color: var(--muted); font-size: .9rem; }
+
+    .kbd {
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+        border: 1px solid var(--border);
+        border-bottom-width: 2px;
+        border-radius: 6px;
+        padding: 0 6px;
+        font-size: .82rem;
+        background: #fff;
+    }
+
+    footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: .84rem;
+        padding: 20px;
+        border-top: 1px solid var(--border);
+        background: #fff;
+    }
+
+    @media (max-width: 760px) {
+        .toc ol { columns: 1; }
+        .grid2, .grid3 { grid-template-columns: 1fr; }
+        th, td { padding: 7px 8px; }
+    }
+
+    @media print {
+        body { background: #fff; font-size: 11pt; }
+        .hero { background: #fff; color: #000; border-bottom: 2px solid #17324d; }
+        .hero p, .eyebrow, .chip { color: #000; border-color: #999; background: transparent; }
+        main { max-width: none; padding: 0; }
+        section { box-shadow: none; border: 0; padding: 0; margin: 18px 0; page-break-inside: auto; }
+        .toc { box-shadow: none; page-break-after: always; }
+        .file, .card, table, pre { page-break-inside: avoid; }
+        a { color: #000; text-decoration: none; }
+        pre { background: #f1f1f1; color: #000; border: 1px solid #999; }
+    }
+</style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero__inner">
+        <span class="eyebrow">Project Guide · Arabic</span>
+        <h1>Urban Jungle — الدليل الكامل للمشروع</h1>
+        <p>
+            ملف واحد يشرح فكرة المشروع، وبنيته، ودورة حياة الطلب، وقاعدة البيانات،
+            وكل ملف موجود في المشروع: لماذا وُجد، وماذا يحتوي، وكيف يتصل بغيره.
+            المحتوى بالعربية، والمصطلحات التقنية وأسماء الملفات بالإنجليزية.
+        </p>
+        <div class="chips">
+            <span class="chip">PHP 8</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">PDO</span>
+            <span class="chip">Bootstrap 5</span>
+            <span class="chip">Tailwind CSS</span>
+            <span class="chip">Vanilla JavaScript</span>
+            <span class="chip">CET214 Coursework</span>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<nav class="toc" aria-label="جدول المحتويات">
+    <h2>جدول المحتويات</h2>
+    <ol>
+        <li><a href="#how-to-read">كيف تقرأ هذا الدليل</a></li>
+        <li><a href="#overview">نظرة عامة على المشروع</a></li>
+        <li><a href="#users">المستخدمون والرحلات</a></li>
+        <li><a href="#stack">التقنيات ولماذا اختيرت</a></li>
+        <li><a href="#big-picture">الصورة الكبيرة وربط الملفات</a></li>
+        <li><a href="#flows">دورة حياة الطلب والعمليات</a></li>
+        <li><a href="#database">قاعدة البيانات والعلاقات</a></li>
+        <li><a href="#files">شرح كل ملف في المشروع</a></li>
+        <li><a href="#flows-detail">سلاسل التنفيذ بالتفصيل</a></li>
+        <li><a href="#security">الأمان: التهديد والحماية والملف</a></li>
+        <li><a href="#frontend">الواجهة والتصميم والوصولية</a></li>
+        <li><a href="#run">التشغيل والاختبار</a></li>
+        <li><a href="#limits">القيود والتطوير المستقبلي</a></li>
+        <li><a href="#glossary">قاموس المصطلحات</a></li>
+        <li><a href="#edit-map">أريد تعديل شيء… أين أذهب؟</a></li>
+        <li><a href="#summary">الخلاصة النهائية للعرض</a></li>
+    </ol>
+</nav>
+
+<!-- ============================================================ -->
+<section id="how-to-read">
+    <h2>1. كيف تقرأ هذا الدليل</h2>
+    <p>
+        هذا الملف مكتوب ليُقرأ بالترتيب في المرة الأولى، ثم يُستخدم كمرجع سريع بعد ذلك.
+        الأقسام <strong>1–7</strong> تشرح الفكرة والبنية العامة، والقسم <strong>8</strong>
+        هو الأطول لأنه يشرح كل ملف على حدة. إذا كان لديك نقاش قريب، اقرأ
+        <strong>5 و6 و8 و10 و15</strong> أولًا.
+    </p>
+    <div class="note">
+        <strong>قاعدة مهمة:</strong> أسماء الملفات والدوال (functions) والجداول تبقى
+        بالإنجليزية كما هي في الكود، حتى تستطيع البحث عنها مباشرة. الشرح حولها بالعربية.
+    </div>
+    <p class="muted">
+        المشروع يحتوي على <strong>38 ملف PHP</strong>، و4 جداول في قاعدة البيانات،
+        و10 منتجات جاهزة (seed data)، وواجهة متجر + لوحة إدارة.
+    </p>
+</section>
+
+<!-- ============================================================ -->
+<section id="overview">
+    <h2>2. نظرة عامة على المشروع</h2>
+
+    <h3>2.1 ما هو المشروع؟</h3>
+    <p>
+        <strong>Urban Jungle</strong> هو متجر نباتات منزلية (plant shop) متكامل
+        <strong>Full-Stack E-Commerce</strong>، مبني لمقرر
+        <strong>CET214 — Web Programming</strong>. يسمح للزائر بتصفح النباتات،
+        وتصفيتها حسب الضوء (light) وصعوبة العناية (care difficulty) والسعر (price)،
+        ثم إضافتها إلى سلة (cart) وإتمام عملية شراء (checkout) كضيف (guest).
+        ويسمح للمسؤول (administrator) بإدارة الكتالوج (catalog) والطلبات (orders)
+        من لوحة محمية.
+    </p>
+
+    <h3>2.2 المشكلة التي يحلها</h3>
+    <ul>
+        <li>
+            شراء النباتات عبر الإنترنت غالبًا يعرض صورة وسعرًا فقط، ولا يجيب على سؤال:
+            «هل هذا النبات يناسب إضاءة غرفتي؟».
+        </li>
+        <li>
+            المبتدئ (new plant owner) يحتاج معلومات عن الضوء وصعوبة العناية
+            <em>قبل</em> الشراء، لا بعد وصول النبات.
+        </li>
+        <li>
+            المسؤول يحتاج طريقة آمنة لتعديل الكتالوج بدل التعديل المباشر في
+            <strong>MySQL</strong>.
+        </li>
+    </ul>
+
+    <h3>2.3 الحل</h3>
+    <ul>
+        <li>
+            كل بطاقة منتج (product card) تعرض صورة، سعرًا، مستوى الضوء، ومستوى العناية.
+        </li>
+        <li>
+            الفلاتر الثلاثة قابلة للدمج (combinable)، مع شريط نتائج وعدّاد وروابط
+            قابلة للمشاركة في الـ URL.
+        </li>
+        <li>
+            السلة محفوظة في <strong>PHP Session</strong>، وكل الأسعار يُعاد حسابها
+            على الخادم (server-side) من <strong>MySQL</strong>.
+        </li>
+        <li>
+            الـ checkout يكتب الطلب (order) وبنوده (order items) داخل
+            <strong>transaction</strong> واحدة، ثم يفرّغ السلة فقط بعد النجاح.
+        </li>
+        <li>
+            لوحة الإدارة محمية بـ <strong>authentication</strong> و
+            <strong>authorization</strong>، وكل عمليات الكتابة محمية بـ
+            <strong>CSRF</strong>.
+        </li>
+    </ul>
+
+    <h3>2.4 النطاق (Scope)</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>المستوى</th><th>ما تم تنفيذه</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>P0 — Must have</strong></td>
+                    <td>
+                        الكتالوج، الفلاتر الثلاثة، صفحة المنتج، سلة الجلسة،
+                        checkout، حفظ الطلب في MySQL، تسجيل دخول المسؤول،
+                        CRUD للمنتجات، تصميم متجاوب، تحقق من المدخلات، توثيق.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>P1 — Should have</strong></td>
+                    <td>
+                        البحث بالاسم (search)، قائمة الطلبات في الإدارة،
+                        تحديث حالة الطلب (order status)، إعادة تفعيل منتج.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>خارج النطاق</strong></td>
+                    <td>
+                        بوابات الدفع (payment gateways)، البريد الإلكتروني،
+                        حسابات العملاء، رفع الصور، إدارة المخزون، الضرائب،
+                        الشحن، الكوبونات.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>2.5 أرقام سريعة</h3>
+    <div class="grid3">
+        <div class="card"><h4>38</h4><p class="muted">ملف PHP</p></div>
+        <div class="card"><h4>4</h4><p class="muted">جداول MySQL</p></div>
+        <div class="card"><h4>10</h4><p class="muted">نباتات في seed data</p></div>
+        <div class="card"><h4>3</h4><p class="muted">فلاتر قابلة للدمج</p></div>
+        <div class="card"><h4>4</h4><p class="muted">نقاط JSON API للسلة</p></div>
+        <div class="card"><h4>0</h4><p class="muted">مكتبات PHP خارجية</p></div>
+    </div>
+
+    <div class="tip">
+        <strong>الجملة التي تلخص المشروع:</strong>
+        «المتجر يبيع نباتات مع معلومات عناية واضحة، والخادم هو المصدر الوحيد
+        للحقيقة (single source of truth) في الأسعار والسلة والطلبات.»
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="users">
+    <h2>3. المستخدمون والرحلات</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>المستخدم</th><th>ما يحتاجه</th><th>ما يسمح له به النظام</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Visitor / Guest Customer</strong></td>
+                    <td>مقارنة النباتات، معرفة العناية، تكوين سلة، إتمام طلب.</td>
+                    <td>قراءة الكتالوج النشط، إدارة سلة جلسته، إنشاء طلب كضيف.</td>
+                </tr>
+                <tr>
+                    <td><strong>Administrator</strong></td>
+                    <td>تحديث الكتالوج، إخفاء المنتجات غير المتاحة، متابعة الطلبات.</td>
+                    <td>تسجيل الدخول، إنشاء/قراءة/تعديل/إيقاف المنتجات، عرض الطلبات وتحديث حالتها.</td>
+                </tr>
+                <tr>
+                    <td><strong>Registered Customer (P1)</strong></td>
+                    <td>حفظ بياناته وعرض طلباته السابقة.</td>
+                    <td>غير منفذ في هذه النسخة؛ موجود كتوسعة مستقبلية.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>3.1 رحلة العميل (Customer Journey)</h3>
+    <ol>
+        <li><strong>Landing:</strong> يفهم المتجر ويجد طريقًا واضحًا للكتالوج.</li>
+        <li><strong>Discovery:</strong> يفتح <code>shop.php</code> ويطبق فلاتر الضوء والعناية والسعر.</li>
+        <li><strong>Evaluation:</strong> يفتح صفحة المنتج ويتأكد من السعر والعناية والتوفر.</li>
+        <li><strong>Cart:</strong> يضيف المنتج، يفتح الـ offcanvas، يعدل الكمية أو يحذف.</li>
+        <li><strong>Checkout:</strong> يدخل الاسم والبريد والهاتف والعنوان ويراجع الملخص.</li>
+        <li><strong>Confirmation:</strong> يرى رقم الطلب، وتُفرّغ السلة بعد الحفظ.</li>
+    </ol>
+
+    <h3>3.2 رحلة المسؤول (Admin Journey)</h3>
+    <ol>
+        <li>يفتح <code>/admin/login.php</code> ويسجل الدخول.</li>
+        <li>يراجع قائمة المنتجات (نشط/غير نشط).</li>
+        <li>ينشئ منتجًا أو يعدل منتجًا موجودًا.</li>
+        <li>الخادم يتحقق من الحقول ويحفظ التغييرات في MySQL.</li>
+        <li>يوقف (deactivate) المنتج غير المتاح دون حذفه فعليًا.</li>
+        <li>يراجع الطلبات ويحدث حالتها (P1).</li>
+    </ol>
+</section>
+
+<!-- ============================================================ -->
+<section id="stack">
+    <h2>4. التقنيات ولماذا اختيرت</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>الطبقة</th><th>التقنية</th><th>الدور</th><th>لماذا؟</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Markup</td>
+                    <td>HTML5</td>
+                    <td>البنية الدلالية، النماذج، الجداول، التنقل.</td>
+                    <td>أساس الوصولية (accessibility) وتقييم HTML.</td>
+                </tr>
+                <tr>
+                    <td>Layout / Components</td>
+                    <td>Bootstrap 5.3.3</td>
+                    <td>Grid، navbar، offcanvas، أزرار، نماذج، جداول.</td>
+                    <td>مكونات متجاوبة مستقرة ومطلوبة في الـ brief.</td>
+                </tr>
+                <tr>
+                    <td>Utilities / Theme</td>
+                    <td>Tailwind CSS 3.4</td>
+                    <td>بطاقات المنتجات، المسافات، الألوان، الظلال.</td>
+                    <td>تنسيق سريع ومتسق، ومطلوب في الـ brief.</td>
+                </tr>
+                <tr>
+                    <td>Behaviour</td>
+                    <td>Vanilla JavaScript</td>
+                    <td>السلة، الفلاتر، التحقق الأمامي، التنبيهات.</td>
+                    <td>إثبات فهم DOM و fetch دون إطار عمل.</td>
+                </tr>
+                <tr>
+                    <td>Server</td>
+                    <td>PHP 8.1+</td>
+                    <td>الجلسات، المصادقة، التحقق، الاستعلامات، المعاملات.</td>
+                    <td>متطلب المقرر، وهو جوهر الجزء الخلفي.</td>
+                </tr>
+                <tr>
+                    <td>Database</td>
+                    <td>MySQL 8+ / InnoDB</td>
+                    <td>المنتجات، المستخدمون، الطلبات، بنود الطلبات.</td>
+                    <td>علاقات، قيود، معاملات، فهارس.</td>
+                </tr>
+                <tr>
+                    <td>Access</td>
+                    <td>PDO</td>
+                    <td>Prepared statements، استثناءات، transactions.</td>
+                    <td>منع SQL Injection وفصل منطق البيانات.</td>
+                </tr>
+                <tr>
+                    <td>Images</td>
+                    <td>SVG محلي</td>
+                    <td>صور النباتات والأيقونات.</td>
+                    <td>خفيفة، حادة، تعمل دون إنترنت، بلا مشاكل ترخيص.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>4.1 لماذا السلة في Session وليست في قاعدة البيانات؟</h3>
+    <p>
+        الـ brief يطلب <strong>session-based cart</strong> صراحة. كما أن السلة في
+        الجلسة تتجنب إنشاء جدول إضافي للـ abandoned carts، وتجعل العرض التوضيحي
+        بسيطًا. المقابل (trade-off) أن السلة مرتبطة بمتصفح واحد، ولا تنتقل بين
+        الأجهزة، وتنتهي بانتهاء الجلسة.
+    </p>
+
+    <h3>4.2 لماذا لا يوجد Framework مثل Laravel؟</h3>
+    <p>
+        المقرر يركز على PHP الخام وMySQL. استخدام إطار عمل كان سيخفي الجلسات
+        والاستعلامات والمعاملات التي نحتاج إثبات فهمها. بدلًا من ذلك، قسمنا الكود
+        إلى صفحات رقيقة (thin pages) + خدمات (services) + ملفات مشتركة (includes)،
+        وهو تنظيم يشبه MVC دون تعقيده.
+    </p>
+
+    <h3>4.3 لماذا Bootstrap وTailwind معًا؟</h3>
+    <p>
+        كلاهما مطلوب في الـ brief. الفصل بينهما مقصود: Bootstrap مسؤول عن
+        <strong>layout and components</strong>، وTailwind عن
+        <strong>utilities and product cards</strong>، وملف <code>app.css</code>
+        يحمل الهوية (brand tokens). تم تعطيل <strong>Tailwind Preflight</strong>
+        لمنع تعارضه مع Bootstrap، وتم استثناء أدوات مثل <code>collapse</code> و
+        <code>container</code> لأنها تتعارض مع مكونات Bootstrap.
+    </p>
+
+    <div class="warn">
+        <strong>درس عملي مهم:</strong> في الاختبار البصري اختفت قائمة التنقل لأن
+        Tailwind أنتجت <code>.collapse { visibility: collapse; }</code> وتجاوزت
+        Bootstrap navbar. الحل كان <strong>blocklist</strong> في
+        <code>tailwind.config.js</code> وإعادة البناء والاختبار.
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="big-picture">
+    <h2>5. الصورة الكبيرة وربط الملفات</h2>
+
+    <h3>5.1 الطبقات (Layers)</h3>
+<pre>
+Browser (HTML + CSS + JS)
+   │  normal page request                 │  fetch() JSON
+   ▼                                      ▼
+Pages: index / shop / product        API: api/cart-*.php
+checkout / order-success                  │
+Admin pages: admin/**                     │
+   └──────────────┬───────────────────────┘
+                  ▼
+        app/bootstrap.php  (entry for every request)
+          ├── config/config.php       settings + constants
+          ├── config/database.php     PDO factory → MySQL
+          ├── includes/functions.php  shared helpers
+          ├── includes/csrf.php       CSRF protection
+          ├── includes/validation.php input validation
+          ├── includes/auth.php       admin session/authorization
+          └── services/
+                ├── ProductService.php  catalog + CRUD
+                ├── CartService.php     session cart + totals
+                └── OrderService.php    checkout transaction
+   └── views: includes/header.php, footer.php, partials
+</pre>
+
+    <h3>5.2 من يستدعي من؟ (Include graph)</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>الملف</th><th>يُستدعى بواسطة</th><th>يعتمد على</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>app/bootstrap.php</code></td>
+                    <td>كل صفحة PHP وكل API endpoint</td>
+                    <td>config، database، includes، services</td>
+                </tr>
+                <tr>
+                    <td><code>includes/header.php</code></td>
+                    <td><code>index</code>، <code>shop</code>، <code>product</code>، <code>checkout</code>، <code>order-success</code></td>
+                    <td>CartService، csrf، functions</td>
+                </tr>
+                <tr>
+                    <td><code>includes/footer.php</code></td>
+                    <td>نفس صفحات المتجر</td>
+                    <td>cart-offcanvas، إعدادات JS، Bootstrap bundle، app.js</td>
+                </tr>
+                <tr>
+                    <td><code>includes/product-card.php</code></td>
+                    <td><code>index</code>، <code>shop</code>، <code>product</code></td>
+                    <td>متغير <code>$product</code> ودوال <code>money()</code> و<code>product_image()</code></td>
+                </tr>
+                <tr>
+                    <td><code>includes/cart-offcanvas.php</code></td>
+                    <td><code>footer.php</code></td>
+                    <td>CartService summary، helpers</td>
+                </tr>
+                <tr>
+                    <td><code>admin-header.php</code> / <code>admin-footer.php</code></td>
+                    <td>كل صفحات <code>admin/</code></td>
+                    <td>auth، csrf، assets</td>
+                </tr>
+                <tr>
+                    <td><code>admin-product-form.php</code></td>
+                    <td><code>admin/products/create.php</code>، <code>edit.php</code></td>
+                    <td>متغيرات <code>$product</code>، <code>$errors</code>، <code>$formAction</code></td>
+                </tr>
+                <tr>
+                    <td><code>api/cart-*.php</code></td>
+                    <td>JavaScript عبر <code>fetch()</code></td>
+                    <td>bootstrap، csrf، CartService</td>
+                </tr>
+                <tr>
+                    <td><code>checkout.php</code></td>
+                    <td>المتصفح (GET/POST)</td>
+                    <td>validation، CartService، OrderService، header/footer</td>
+                </tr>
+                <tr>
+                    <td><code>admin/products/*.php</code></td>
+                    <td>المتصفح بعد تسجيل الدخول</td>
+                    <td>auth، validation، ProductService</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>5.3 دورة حياة أي طلب (HTTP Request Lifecycle)</h3>
+    <ol>
+        <li>المتصفح يرسل <strong>HTTP request</strong> إلى ملف PHP.</li>
+        <li>الملف يستدعي <code>app/bootstrap.php</code>.</li>
+        <li>
+            <code>bootstrap</code> يحمّل الإعدادات، ينشئ اتصال <strong>PDO</strong>،
+            يضبط <strong>security headers</strong>، ويبدأ <strong>session</strong>.
+        </li>
+        <li>الصفحة تقرأ المدخلات (<code>$_GET</code> / <code>$_POST</code> / JSON).</li>
+        <li>تستدعي دالة تحقق (<strong>validation</strong>) ثم خدمة (<strong>service</strong>).</li>
+        <li>الخدمة تنفذ <strong>prepared statement</strong> على MySQL.</li>
+        <li>الصفحة ترندر <strong>HTML</strong> عبر header + view + footer، أو ترجع <strong>JSON</strong>.</li>
+        <li>JavaScript يحدّث الواجهة إن كان الطلب عبر <strong>fetch</strong>.</li>
+    </ol>
+</section>
+
+<!-- ============================================================ -->
+<section id="flows">
+    <h2>6. دورة حياة الطلب والعمليات</h2>
+
+    <h3>6.1 إضافة منتج إلى السلة</h3>
+<pre>
+Click "Add to cart"
+  → JS reads data-add-to-cart + quantity
+  → fetch POST /api/cart-add.php
+      headers: X-CSRF-Token
+      body: {product_id, quantity}
+  → csrf_api_guard()            (419 if invalid)
+  → CartService::add()
+      → ProductService::findActive()   (must be active)
+      → validate 1..10
+      → $_SESSION['cart'][id] = qty
+  → CartService::summary()
+      → SELECT current prices from MySQL
+      → compute cents, subtotal
+  → JSON { ok, message, cart }
+  → app.js renderCart()
+      → badge, offcanvas items, subtotal, empty state
+</pre>
+
+    <h3>6.2 تعديل الكمية أو الحذف</h3>
+    <p>
+        نفس المسار عبر <code>cart-update.php</code> أو <code>cart-remove.php</code>.
+        الخادم يرفض الكمية <code>0</code> أو السالبة أو غير الصحيحة أو الأكبر من
+        <code>10</code>، ويعيد ملخص السلة كاملًا بعد أي تغيير.
+    </p>
+
+    <h3>6.3 إتمام الشراء (Checkout Transaction)</h3>
+<pre>
+POST /checkout.php
+  → csrf_guard()
+  → validate_checkout_input()
+  → CartService::summary()        (reconcile inactive products)
+  → OrderService::create()
+       BEGIN
+       SELECT ... FOR UPDATE      (lock product rows)
+       verify active + price
+       compute line totals in cents
+       generate UJ-YYMMDD-XXXXXX
+       INSERT orders
+       INSERT order_items (snapshots)
+       COMMIT
+  → $_SESSION['last_order_id'] = id
+  → CartService::clear()
+  → 302 redirect /order-success.php   (PRG)
+</pre>
+    <p>
+        أي فشل قبل <strong>COMMIT</strong> يؤدي إلى <strong>ROLLBACK</strong>،
+        وتبقى السلة كما هي، وتظهر رسالة آمنة للمستخدم.
+    </p>
+
+    <h3>6.4 إدارة منتج في لوحة الإدارة</h3>
+<pre>
+POST /admin/products/edit.php?id=3
+  → require_admin()               (redirect/403 if no session)
+  → csrf_guard()
+  → validate_product_input()      (enums, price, slug, image path)
+  → ProductService::update()
+  → flash success
+  → redirect /admin/products/index.php   (PRG)
+</pre>
+
+    <h3>6.5 لماذا Post/Redirect/Get؟</h3>
+    <p>
+        بعد أي عملية كتابة ناجحة نعيد التوجيه (<strong>redirect</strong>) إلى صفحة
+        <strong>GET</strong>. هذا يمنع إعادة إرسال النموذج عند تحديث الصفحة
+        (<strong>refresh</strong>)، ويمنع إنشاء طلب أو منتج مكرر بالخطأ.
+    </p>
+</section>
+
+<!-- ============================================================ -->
+<section id="database">
+    <h2>7. قاعدة البيانات والعلاقات</h2>
+
+    <h3>7.1 العلاقات (ERD)</h3>
+<pre>
+users (0..1) ───< orders (1) ───< order_items >─── (1) products
+
+users       : admin accounts (role can later support customers)
+orders      : one row per checkout
+order_items : one row per product line in an order
+products    : catalog, soft-deleted with is_active
+</pre>
+
+    <h3>7.2 الجداول</h3>
+
+    <h4>users</h4>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>الحقل</th><th>النوع</th><th>لماذا</th></tr></thead>
+            <tbody>
+                <tr><td><code>id</code></td><td>INT UNSIGNED PK</td><td>المعرّف الداخلي.</td></tr>
+                <tr><td><code>full_name</code></td><td>VARCHAR(120)</td><td>اسم المسؤول.</td></tr>
+                <tr><td><code>email</code></td><td>VARCHAR(190) UNIQUE</td><td>اسم الدخول، ومنع التكرار.</td></tr>
+                <tr><td><code>password_hash</code></td><td>VARCHAR(255)</td><td>ناتج <code>password_hash()</code>، لا كلمات مرور خام.</td></tr>
+                <tr><td><code>role</code></td><td>ENUM(admin, customer)</td><td>فصل الصلاحيات، وقابلية التوسع.</td></tr>
+                <tr><td><code>created_at / updated_at</code></td><td>TIMESTAMP</td><td>تتبع التغييرات.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>products</h4>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>الحقل</th><th>النوع</th><th>لماذا</th></tr></thead>
+            <tbody>
+                <tr><td><code>id</code></td><td>INT UNSIGNED PK</td><td>المعرّف الداخلي المستخدم في السلة والطلبات.</td></tr>
+                <tr><td><code>name</code></td><td>VARCHAR(120)</td><td>اسم النبات.</td></tr>
+                <tr><td><code>slug</code></td><td>VARCHAR(140) UNIQUE</td><td>رابط صديق للقراءة في <code>product.php?slug=…</code>.</td></tr>
+                <tr><td><code>description</code></td><td>TEXT</td><td>وصف يساعد على القرار.</td></tr>
+                <tr><td><code>price</code></td><td>DECIMAL(10,2)</td><td>سعر دقيق، مع CHECK <code>price &gt; 0</code>.</td></tr>
+                <tr><td><code>light_level</code></td><td>ENUM</td><td>Low / Medium Indirect / Bright Indirect، ويُستخدم في الفلترة.</td></tr>
+                <tr><td><code>care_level</code></td><td>ENUM</td><td>Easy / Moderate / Advanced، ويُستخدم في الفلترة.</td></tr>
+                <tr><td><code>image_path</code></td><td>VARCHAR(255)</td><td>مسار محلي آمن داخل <code>assets/images/products/</code>.</td></tr>
+                <tr><td><code>is_active</code></td><td>TINYINT(1)</td><td>حذف ناعم (soft delete) دون كسر تاريخ الطلبات.</td></tr>
+                <tr><td><code>created_at / updated_at</code></td><td>TIMESTAMP</td><td>الترتيب وتتبع التعديل.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="muted">
+        الفهارس (indexes): <code>is_active</code>، <code>light_level</code>،
+        <code>care_level</code>، <code>price</code> لتسريع استعلامات الكتالوج.
+    </p>
+
+    <h4>orders</h4>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>الحقل</th><th>النوع</th><th>لماذا</th></tr></thead>
+            <tbody>
+                <tr><td><code>id</code></td><td>PK</td><td>المعرّف الداخلي.</td></tr>
+                <tr><td><code>order_number</code></td><td>VARCHAR(32) UNIQUE</td><td>مرجع مقروء مثل <code>UJ-261212-195ADD</code>.</td></tr>
+                <tr><td><code>user_id</code></td><td>FK NULL</td><td>ضيف الآن، وحساب لاحقًا؛ <code>NULL</code> مسموح.</td></tr>
+                <tr><td><code>customer_name / email / phone / address / notes</code></td><td>VARCHAR/TEXT</td><td>نسخة من بيانات العميل وقت الطلب، حتى لو تغيّر الحساب لاحقًا.</td></tr>
+                <tr><td><code>subtotal / total</code></td><td>DECIMAL(10,2)</td><td>محسوبان على الخادم؛ لا يُقبل أي total من المتصفح.</td></tr>
+                <tr><td><code>status</code></td><td>ENUM</td><td>pending / confirmed / fulfilled / cancelled.</td></tr>
+                <tr><td><code>created_at / updated_at</code></td><td>TIMESTAMP</td><td>الترتيب وتتبع تغيير الحالة.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>order_items</h4>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>الحقل</th><th>النوع</th><th>لماذا</th></tr></thead>
+            <tbody>
+                <tr><td><code>id</code></td><td>PK</td><td>معرّف السطر.</td></tr>
+                <tr><td><code>order_id</code></td><td>FK → orders</td><td>ربط السطر بالطلب.</td></tr>
+                <tr><td><code>product_id</code></td><td>FK → products</td><td>الربط بالمنتج الأصلي.</td></tr>
+                <tr><td><code>product_name_snapshot</code></td><td>VARCHAR(120)</td><td>الاسم وقت الشراء، حتى لو تغيّر لاحقًا.</td></tr>
+                <tr><td><code>unit_price</code></td><td>DECIMAL(10,2)</td><td>السعر وقت الشراء.</td></tr>
+                <tr><td><code>quantity</code></td><td>INT UNSIGNED</td><td>كمية موجبة مع CHECK.</td></tr>
+                <tr><td><code>line_total</code></td><td>DECIMAL(10,2)</td><td>حاصل الضرب المحفوظ، للتدقيق.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>7.3 لماذا هذه القرارات؟</h3>
+    <ul>
+        <li>
+            <strong>order_items منفصل:</strong> الطلب الواحد يحتوي عدة منتجات؛
+            التطبيع (normalization) يسمح بالاستعلام والتدقيق بدل تخزين JSON أو نص.
+        </li>
+        <li>
+            <strong>Snapshot:</strong> تعديل اسم أو سعر منتج لاحقًا يجب ألا يغيّر
+            الطلبات القديمة.
+        </li>
+        <li>
+            <strong>Soft delete:</strong> الطلبات تشير إلى المنتجات؛ الحذف الفعلي
+            كان سيكسر التاريخ أو يفرض حذفًا متسلسلًا. <code>is_active = 0</code>
+            يخفي المنتج ويحفظ المراجع.
+        </li>
+        <li>
+            <strong>DECIMAL + cents:</strong> <code>FLOAT</code> لا يمثل الكسور
+            العشرية بدقة؛ نحسب داخل PHP بالسنتات (<code>int</code>) ثم ننسق للعرض.
+        </li>
+        <li>
+            <strong>Foreign keys:</strong> <code>orders.user_id</code> →
+            <code>SET NULL</code>، و<code>order_items</code> →
+            <code>RESTRICT</code> لحماية التاريخ.
+        </li>
+        <li>
+            <strong>Indexes:</strong> الفلاتر الثلاثة والطلبات تُستعلم كثيرًا، لذا
+            فهارس على الأعمدة المناسبة.
+        </li>
+    </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="files">
+    <h2>8. شرح كل ملف في المشروع</h2>
+    <p>
+        هذا القسم هو قلب الدليل. كل ملف له بطاقة تشرح:
+        <strong>لماذا وُجد</strong>، <strong>ماذا يحتوي</strong>،
+        <strong>وعلاقته بالملفات الأخرى</strong>. الملفات مقسمة حسب المجلد.
+    </p>
+
+    <!-- ============================ 8.1 ROOT -->
+    <h3>8.1 ملفات الجذر — صفحات المتجر</h3>
+
+    <article class="file">
+        <h3><code>index.php</code> <span class="tag">Storefront page</span></h3>
+        <ul>
+            <li>
+                <strong>لماذا وُجد:</strong> الصفحة الرئيسية (landing page) التي تشرح
+                المتجر وتقود الزائر إلى الكتالوج.
+            </li>
+            <li>
+                <strong>ماذا يحتوي:</strong> يستدعي <code>bootstrap</code>، يجلب
+                <code>ProductService::featured(3)</code> و<code>counts()</code>،
+                ثم يعرض <strong>hero</strong> وقسم الميزات وقسم العناية وبطاقات
+                المنتجات المميزة (عبر <code>product-card.php</code>) ودعوة للشراء.
+            </li>
+            <li>
+                <strong>العلاقة:</strong> يعتمد على <code>bootstrap.php</code>،
+                <code>ProductService</code>، <code>header.php</code>،
+                <code>footer.php</code>، و<code>product-card.php</code>.
+            </li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>shop.php</code> <span class="tag">Catalog + filters</span></h3>
+        <ul>
+            <li>
+                <strong>لماذا وُجد:</strong> صفحة الاكتشاف (discovery) التي تعرض
+                الكتالوج وتطبق الفلاتر الثلاثة.
+            </li>
+            <li>
+                <strong>ماذا يحتوي:</strong> يقرأ <code>$_GET</code>، ينظّم الفلاتر
+                عبر <code>catalog_filters()</code>، يجلب المنتجات من
+                <code>ProductService::catalog()</code>، ويبني شرائح الفلاتر النشطة
+                وروابط إزالتها، ويعرض الفورم (GET) وبطاقات المنتجات أو
+                <strong>empty state</strong>.
+            </li>
+            <li>
+                <strong>العلاقة:</strong> يستخدم <code>validation.php</code>،
+                <code>ProductService</code>، <code>header</code>/<code>footer</code>،
+                و<code>product-card.php</code> داخل حلقة العرض.
+            </li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>product.php</code> <span class="tag">Product detail</span></h3>
+        <ul>
+            <li>
+                <strong>لماذا وُجد:</strong> صفحة التقييم (evaluation) قبل الشراء:
+                صورة كبيرة، سعر، وصف، ضوء، عناية، كمية، وإضافة للسلة.
+            </li>
+            <li>
+                <strong>ماذا يحتوي:</strong> يقرأ <code>slug</code> من الرابط،
+                يستدعي <code>findActiveBySlug()</code>، ويعرض حالة <strong>404</strong>
+                إن لم يوجد، ثم المنتج والمواصفات و<strong>quantity stepper</strong>
+                وزر <code>data-add-to-cart</code> وقسم النباتات المشابهة.
+            </li>
+            <li>
+                <strong>العلاقة:</strong> <code>ProductService</code>،
+                <code>header</code>/<code>footer</code>، <code>product-card.php</code>،
+                ويعمل مع منطق السلة في <code>app.js</code>.
+            </li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>checkout.php</code> <span class="tag">Checkout + order creation</span></h3>
+        <ul>
+            <li>
+                <strong>لماذا وُجد:</strong> تحويل السلة إلى طلب فعلي في قاعدة
+                البيانات، مع تحقق كامل من البيانات.
+            </li>
+            <li>
+                <strong>ماذا يحتوي:</strong> يعالج <strong>GET</strong> بعرض الفورم
+                وملخص السلة، و<strong>POST</strong> بـ:
+                <code>csrf_guard</code> → <code>validate_checkout_input</code> →
+                <code>CartService::summary</code> لإعادة مطابقة السلة →
+                <code>OrderService::create</code> → حفظ
+                <code>last_order_id</code> في الجلسة → تفريغ السلة →
+                <strong>redirect</strong> إلى صفحة النجاح. يعرض أخطاء الحقول
+                ويحافظ على القيم، ويعرض حالة سلة فارغة عند الحاجة.
+            </li>
+            <li>
+                <strong>العلاقة:</strong> يجمع <code>validation.php</code>،
+                <code>CartService</code>، <code>OrderService</code>،
+                <code>csrf.php</code>، وواجهة <code>header</code>/<code>footer</code>.
+                هذا الملف هو أكبر مثال على «الصفحة الرقيقة + الخدمات».
+            </li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>order-success.php</code> <span class="tag">Confirmation</span></h3>
+        <ul>
+            <li>
+                <strong>لماذا وُجد:</strong> تأكيد الطلب وعرض المرجع (reference)
+                والملخص، دون السماح لأي زائر بقراءة طلبات غيره.
+            </li>
+            <li>
+                <strong>ماذا يحتوي:</strong> يقرأ <code>last_order_id</code> من
+                الجلسة فقط (لا يقبل id في الرابط)، يستدعي
+                <code>OrderService::findWithItems()</code>، ويعرض رقم الطلب،
+                البنود، بيانات التوصيل، والحالة.
+            </li>
+            <li>
+                <strong>العلاقة:</strong> يعتمد على <code>OrderService</code> و
+                <code>functions.php</code> وواجهة المتجر. لا يُستخدم أي مدخل من
+                المستخدم لتحديد الطلب (حماية من IDOR).
+            </li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>router.php</code> <span class="tag">Dev server security</span></h3>
+        <ul>
+            <li>
+                <strong>لماذا وُجد:</strong> عند تشغيل <code>php -S</code> يكون
+                جذر المشروع هو document root، ما قد يسمح بتحميل ملفات المصدر
+                والوثائق. هذا الملف يحميها.
+            </li>
+            <li>
+                <strong>ماذا يحتوي:</strong> يقرأ المسار، يرفض أي مسار يبدأ بـ
+                <code>/app/</code> أو <code>/database/</code> أو
+                <code>/docs/</code> أو <code>/scripts/</code> أو
+                <code>/node_modules/</code> أو ملفات مثل <code>README.md</code>،
+                ويرفض الملفات المخفية مثل <code>.git</code> و<code>.env</code>،
+                ثم <code>return false</code> ليخدم الخادم الملفات العادية.
+            </li>
+            <li>
+                <strong>العلاقة:</strong> يُمرّر كوسيط تشغيل:
+                <code>php -S 127.0.0.1:8000 router.php</code>. لا علاقة له
+                بمنطق التطبيق، لكنه جزء من أمان التسليم.
+            </li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>.htaccess</code> <span class="tag">Apache hardening</span></h3>
+        <ul>
+            <li>
+                <strong>لماذا وُجد:</strong> نفس فكرة <code>router.php</code> لكن
+                لخادم Apache (XAMPP/MAMP)، حيث لا يعمل router.
+            </li>
+            <li>
+                <strong>ماذا يحتوي:</strong> قواعد <strong>mod_rewrite</strong>
+                لمنع الوصول إلى <code>app/</code>، <code>database/</code>،
+                <code>docs/</code>، <code>scripts/</code>،
+                <code>node_modules/</code>، والملفات المخفية.
+            </li>
+            <li>
+                <strong>العلاقة:</strong> لا يستدعيه الكود؛ يقرأه Apache تلقائيًا
+                عند وضع المشروع داخل <code>htdocs</code>.
+            </li>
+        </ul>
+    </article>
+
+    <!-- ============================ 8.2 ADMIN -->
+    <h3>8.2 مجلد <code>admin/</code> — لوحة الإدارة</h3>
+
+    <article class="file">
+        <h3><code>admin/index.php</code> <span class="tag tag--navy">Redirect</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> مدخل آمن لمجلد الإدارة يمنع ظهور خطأ 404.</li>
+            <li><strong>ماذا يحتوي:</strong> إن كان المسؤول مسجلًا يحوّله إلى قائمة المنتجات، وإلا إلى صفحة الدخول.</li>
+            <li><strong>العلاقة:</strong> يستخدم <code>bootstrap</code> و<code>is_admin()</code> فقط.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>admin/login.php</code> <span class="tag tag--navy">Authentication</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> حماية كل عمليات الإدارة. لا توجد كتابة إدارية بدون جلسة مسؤول.</li>
+            <li>
+                <strong>ماذا يحتوي:</strong> صفحة مستقلة، تتحقق من <strong>CSRF</strong>،
+                تستدعي <code>attempt_admin_login()</code>، تعرض خطأ عامًا لا يكشف
+                وجود البريد، وتعيد التوجيه عند النجاح. تعرض تلميحًا للدخول التجريبي
+                دون كلمة المرور نفسها.
+            </li>
+            <li><strong>العلاقة:</strong> <code>auth.php</code>، <code>csrf.php</code>،
+                <code>password_verify</code>، ثم <code>products/index.php</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>admin/logout.php</code> <span class="tag tag--navy">Session end</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> إنهاء الجلسة بشكل صريح وآمن.</li>
+            <li><strong>ماذا يحتوي:</strong> يقبل <strong>POST</strong> فقط، يتحقق من CSRF،
+                يستدعي <code>admin_logout()</code>، يبدأ جلسة جديدة لرسالة النجاح، ثم يعيد التوجيه.</li>
+            <li><strong>العلاقة:</strong> <code>auth.php</code> + <code>csrf.php</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>admin/products/index.php</code> <span class="tag tag--navy">CRUD list</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> الصفحة الرئيسية للإدارة: نظرة على كل المنتجات وحالتها.</li>
+            <li><strong>ماذا يحتوي:</strong> <code>require_admin()</code>، ثم
+                <code>ProductService::all()</code> و<code>counts()</code>، بطاقات إحصائية،
+                جدول بكل منتج (صورة، سعر، ضوء، عناية، حالة، تاريخ)، وأزرار
+                Edit وDeactivate/Reactivate (POST + CSRF).</li>
+            <li><strong>العلاقة:</strong> <code>ProductService</code>،
+                <code>admin-header/footer</code>، <code>auth.php</code>، <code>csrf.php</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>admin/products/create.php</code> <span class="tag tag--navy">Create</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> إضافة منتج جديد إلى الكتالوج.</li>
+            <li><strong>ماذا يحتوي:</strong> حماية، CSRF، قيم افتراضية،
+                <code>validate_product_input($_POST)</code>، ثم
+                <code>ProductService::create()</code>، رسالة نجاح، وإعادة توجيه.
+                عند الخطأ يعيد عرض النموذج مع الأخطاء والقيم.</li>
+            <li><strong>العلاقة:</strong> <code>validation.php</code> +
+                <code>ProductService</code> + <code>admin-product-form.php</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>admin/products/edit.php</code> <span class="tag tag--navy">Update</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> تعديل منتج موجود دون لمس قاعدة البيانات يدويًا.</li>
+            <li><strong>ماذا يحتوي:</strong> يتحقق من <code>id</code>، يجلب المنتج،
+                يحمي الصفحة، يتحقق من المدخلات مع استثناء المنتج الحالي من فحص
+                الـ slug، ثم <code>update()</code>. يعرض بيانات الإنشاء وآخر تعديل
+                وزر الإيقاف/التفعيل.</li>
+            <li><strong>العلاقة:</strong> نفس اعتماديات <code>create.php</code> مع
+                <code>ProductService::find/update</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>admin/products/deactivate.php</code> <span class="tag tag--navy">Soft delete</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> إخفاء منتج من المتجر مع الحفاظ على تاريخ الطلبات.</li>
+            <li><strong>ماذا يحتوي:</strong> POST فقط، حماية، CSRF، التحقق من
+                <code>id</code>، ثم <code>setActive($id, false)</code> ورسالة نجاح.</li>
+            <li><strong>العلاقة:</strong> <code>ProductService</code> +
+                <code>auth/csrf</code>. لا يحذف أي صف من <code>products</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>admin/products/activate.php</code> <span class="tag tag--navy">Reactivate</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> إعادة منتج موقوف إلى المتجر (P1).</li>
+            <li><strong>ماذا يحتوي:</strong> نفس حماية وإجراءات الإيقاف لكن
+                <code>setActive($id, true)</code>.</li>
+            <li><strong>العلاقة:</strong> <code>ProductService</code>، ويُستدعى من جدول الإدارة.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>admin/orders/index.php</code> <span class="tag tag--navy">Orders list</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> متابعة الطلبات الواردة (P1).</li>
+            <li><strong>ماذا يحتوي:</strong> <code>OrderService::recent(50)</code>،
+                جدول بالمرجع والعميل والتوصيل والإجمالي والتاريخ، وقائمة اختيار
+                الحالة مع زر Save (POST).</li>
+            <li><strong>العلاقة:</strong> <code>OrderService</code>،
+                <code>admin-header/footer</code>، <code>orders/status.php</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>admin/orders/status.php</code> <span class="tag tag--navy">Order status</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> تحديث حالة الطلب بشكل آمن ومقيّد.</li>
+            <li><strong>ماذا يحتوي:</strong> POST + حماية + CSRF، التحقق من أن
+                الحالة ضمن <code>ORDER_STATUSES</code>، ثم
+                <code>OrderService::updateStatus()</code>. يحفظ
+                <code>updated_at</code> تلقائيًا.</li>
+            <li><strong>العلاقة:</strong> <code>OrderService</code> و<code>auth/csrf</code>.</li>
+        </ul>
+    </article>
+
+    <!-- ============================ 8.3 API -->
+    <h3>8.3 مجلد <code>api/</code> — واجهة JSON للسلة</h3>
+    <p class="muted">
+        هذه الملفات لا تعرض HTML؛ ترجع <strong>JSON</strong> ليستخدمها
+        <code>app.js</code>. كلها تستدعي <code>bootstrap.php</code> وتحمي
+        الكتابة بـ CSRF.
+    </p>
+
+    <article class="file">
+        <h3><code>api/cart-add.php</code> <span class="tag tag--sand">POST</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> إضافة منتج نشط إلى سلة الجلسة.</li>
+            <li><strong>ماذا يحتوي:</strong> يرفض غير POST (405)،
+                <code>csrf_api_guard()</code> (419)، يقرأ
+                <code>product_id</code> و<code>quantity</code>، يستدعي
+                <code>CartService::add()</code>، ويعيد
+                <code>{ok, message, cart}</code> مع 200 أو 422.</li>
+            <li><strong>العلاقة:</strong> يستدعي <code>CartService</code> الذي
+                يستخدم <code>ProductService::findActive()</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>api/cart-update.php</code> <span class="tag tag--sand">POST</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> تغيير كمية بند موجود في السلة.</li>
+            <li><strong>ماذا يحتوي:</strong> نفس الحماية، التحقق من الكمية
+                <code>1..10</code>، ثم <code>CartService::update()</code> وإرجاع الملخص.</li>
+            <li><strong>العلاقة:</strong> <code>CartService</code> + <code>csrf.php</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>api/cart-remove.php</code> <span class="tag tag--sand">POST</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> حذف بند من السلة.</li>
+            <li><strong>ماذا يحتوي:</strong> POST + CSRF + <code>product_id</code>،
+                ثم <code>CartService::remove()</code> وإرجاع الملخص.</li>
+            <li><strong>العلاقة:</strong> <code>CartService</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>api/cart-summary.php</code> <span class="tag tag--sand">GET</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> قراءة السلة الحالية دون تعديلها.</li>
+            <li><strong>ماذا يحتوي:</strong> GET فقط، يستدعي
+                <code>CartService::summary()</code>، ويعيد البنود والعدد والإجمالي
+                والملاحظات.</li>
+            <li><strong>العلاقة:</strong> يُستخدم للتحقق أو لتحديث الواجهة، ولا يغيّر الجلسة إلا لإزالة منتج غير متاح (reconciliation).</li>
+        </ul>
+    </article>
+
+    <!-- ============================ 8.4 APP -->
+    <h3>8.4 مجلد <code>app/</code> — نواة التطبيق</h3>
+
+    <article class="file">
+        <h3><code>app/bootstrap.php</code> <span class="tag">Entry point</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> نقطة تحميل موحدة لكل صفحة وAPI، حتى لا يتكرر الإعداد في كل ملف.</li>
+            <li><strong>ماذا يحتوي:</strong> تحميل config/database/functions/csrf/validation/auth/services،
+                ضبط عرض الأخطاء حسب <code>APP_DEBUG</code>، إرسال
+                <strong>security headers</strong>، ثم إعداد
+                <strong>session cookie</strong> (HttpOnly, SameSite=Lax, Secure عند HTTPS)
+                وبدء الجلسة باسم <code>urbanjungle_session</code>.</li>
+            <li><strong>العلاقة:</strong> يستدعيه كل ملف PHP تقريبًا؛ وهو الذي يجعل
+                الخدمات والجلسة متاحة للصفحات.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>app/config/config.php</code> <span class="tag">Settings</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> مصدر واحد للإعدادات والثوابت بدل تكرارها.</li>
+            <li><strong>ماذا يحتوي:</strong> دالة <code>env_value()</code>، وثوابت
+                <code>APP_NAME</code>، <code>BASE_URL</code>،
+                <code>CURRENCY_SYMBOL</code>، <code>MAX_CART_QUANTITY</code>،
+                <code>DEFAULT_PRODUCT_IMAGE</code>،
+                <code>LIGHT_LEVELS</code>، <code>CARE_LEVELS</code>،
+                <code>ORDER_STATUSES</code>، <code>APP_DEBUG</code>.</li>
+            <li><strong>العلاقة:</strong> يُحمّل أولًا في <code>bootstrap</code>؛
+                تستخدمه الخدمات والواجهات والتحقق.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>app/config/database.php</code> <span class="tag">PDO factory</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> إنشاء اتصال MySQL واحد وآمن وقابل لإعادة الاستخدام.</li>
+            <li><strong>ماذا يحتوي:</strong> ثوابت
+                <code>DB_HOST/PORT/NAME/USER/PASS/SOCKET</code> من البيئة، ودالة
+                <code>db()</code> التي تبني <strong>DSN</strong> (socket أو host/port)،
+                وتضبط <code>ERRMODE_EXCEPTION</code> و<code>FETCH_ASSOC</code>
+                وإيقاف <code>EMULATE_PREPARES</code>.</li>
+            <li><strong>العلاقة:</strong> تستدعيها كل الخدمات عبر <code>db()</code>؛
+                عند الفشل تسجل الخطأ وتظهر رسالة آمنة.</li>
+        </ul>
+    </article>
+
+    <!-- ============================ 8.5 INCLUDES -->
+    <h3>8.5 مجلد <code>app/includes/</code> — المكونات المشتركة</h3>
+
+    <article class="file">
+        <h3><code>includes/functions.php</code> <span class="tag">Helpers</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> دوال صغيرة تتكرر في كل الصفحات.</li>
+            <li><strong>ماذا يحتوي:</strong>
+                <code>e()</code> للتهريب الآمن، <code>url()</code>،
+                <code>asset()</code> مع cache busting، <code>money()</code>،
+                <code>to_cents()</code> / <code>cents_to_decimal()</code>،
+                <code>redirect()</code>، <code>is_post()</code>،
+                <code>flash()</code>، <code>json_response()</code>،
+                <code>request_data()</code> (JSON أو form)،
+                <code>input_string()</code>، <code>product_image()</code>
+                (مسار آمن + fallback)، <code>product_slug()</code>،
+                <code>old()</code>، <code>care_badge()</code>.</li>
+            <li><strong>العلاقة:</strong> تُستخدم في كل الصفحات والخدمات والواجهات.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>includes/csrf.php</code> <span class="tag">CSRF</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> منع الطلبات المزيفة من مواقع أخرى (Cross-Site Request Forgery).</li>
+            <li><strong>ماذا يحتوي:</strong> <code>csrf_token()</code> (توكن عشوائي لكل جلسة)،
+                <code>csrf_field()</code>، <code>csrf_is_valid()</code> باستخدام
+                <code>hash_equals</code>، <code>csrf_from_request()</code> (header أو body)،
+                <code>csrf_guard()</code> للنماذج، و<code>csrf_api_guard()</code> للـ JSON.</li>
+            <li><strong>العلاقة:</strong> تستخدمه صفحات الإدارة و<code>checkout.php</code>
+                وكل <code>api/cart-*.php</code>؛ التوكن يولد في الواجهة عبر
+                <code>csrf_field()</code> أو إعدادات JS.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>includes/validation.php</code> <span class="tag">Validation</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> فصل قواعد التحقق عن الصفحات، وإعادة استخدامها.</li>
+            <li><strong>ماذا يحتوي:</strong>
+                <code>validate_product_input()</code>: الاسم/الوصف/السعر/light/care/slug
+                الفريد/مسار الصورة/الحالة؛
+                <code>validate_checkout_input()</code>: الاسم/البريد/الهاتف/العنوان/الملاحظات؛
+                <code>catalog_filters()</code>: تنقية الفلاتر، فحص الأسعار،
+                وتبديل النطاق المعكوس مع رسالة.</li>
+            <li><strong>العلاقة:</strong> تستخدمها صفحات المتجر والإدارة و<code>checkout.php</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>includes/auth.php</code> <span class="tag">Authentication</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> منطق تسجيل دخول المسؤول وحماية المسارات في مكان واحد.</li>
+            <li><strong>ماذا يحتوي:</strong>
+                <code>current_admin()</code> (قراءة من الجلسة + DB)،
+                <code>is_admin()</code>، <code>require_admin()</code>
+                (redirect أو 403)، <code>attempt_admin_login()</code>
+                (<code>password_verify</code> + <code>session_regenerate_id</code>)،
+                و<code>admin_logout()</code>.</li>
+            <li><strong>العلاقة:</strong> تستخدمها كل صفحات <code>admin/</code>،
+                وتستدعي <code>db()</code> و<code>functions.php</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>includes/header.php</code> <span class="tag">Storefront layout</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> رأس موحد لكل صفحات المتجر (DOCTYPE، assets، navbar، flash، cart count).</li>
+            <li><strong>ماذا يحتوي:</strong> متغيرات اختيارية
+                (<code>$pageTitle</code>، <code>$activeNav</code>، …)،
+                <code>cartSummary</code>، روابط CSS، الشعار، روابط التنقل،
+                زر السلة (مرئي على الجوال)، ورسائل flash، ثم يفتح
+                <code>&lt;main&gt;</code>.</li>
+            <li><strong>العلاقة:</strong> يُضمّن في كل صفحة متجر، ويعتمد على
+                <code>CartService</code> و<code>functions.php</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>includes/footer.php</code> <span class="tag">Storefront layout</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> إغلاق الصفحة وتحميل المكونات العامة (cart offcanvas، scripts).</li>
+            <li><strong>ماذا يحتوي:</strong> يغلق <code>main</code>، يعرض الفوتر والخصوصية،
+                يضمّن <code>cart-offcanvas.php</code>، يضع حاوية التنبيهات،
+                ويطبع إعدادات JS (CSRF، endpoints، max quantity) ثم Bootstrap bundle وapp.js.</li>
+            <li><strong>العلاقة:</strong> يُضمّن في كل صفحات المتجر؛ وجوده ضروري لعمل السلة.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>includes/cart-offcanvas.php</code> <span class="tag">Cart UI</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> واجهة السلة الجانبية التي يطلبها الـ brief
+                (<strong>Bootstrap offcanvas</strong>)، وتُعرض من الخادم أول مرة.</li>
+            <li><strong>ماذا يحتوي:</strong> رأس الـ offcanvas، بنود السلة
+                (صورة/اسم/سعر/stepper/إجمالي/حذف)، حالة السلة الفارغة،
+                الملاحظات، والإجمالي وزر checkout.</li>
+            <li><strong>العلاقة:</strong> يُضمّن من <code>footer.php</code>،
+                ويستخدم نفس بنية DOM التي يبنيها <code>app.js</code> عند التحديث.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>includes/product-card.php</code> <span class="tag">Reusable partial</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> منع تكرار كود بطاقة المنتج في الرئيسية والكتالوج والصفحة المشابهة.</li>
+            <li><strong>ماذا يحتوي:</strong> بطاقة (صورة، اسم، سعر، light، care، وصف مختصر، زر
+                <code>data-add-to-cart</code>)، وتعتمد على متغير <code>$product</code>.</li>
+            <li><strong>العلاقة:</strong> يُضمّن داخل حلقات <code>index.php</code> و
+                <code>shop.php</code> و<code>product.php</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>includes/admin-header.php</code> / <code>admin-footer.php</code> <span class="tag">Admin layout</span></h3>
+        <ul>
+            <li><strong>لماذا وُجدا:</strong> تخطيط موحد للوحة الإدارة (navbar داكن، روابط، تسجيل خروج، flash).</li>
+            <li><strong>ماذا يحتويان:</strong> header: الشعار، Products/Orders، View store، بريد المسؤول،
+                نموذج Sign out (POST + CSRF)، وبداية الحاوية. footer: إغلاق الحاوية،
+                فوتر صغير، وتحميل Bootstrap JS.</li>
+            <li><strong>العلاقة:</strong> يستخدمهما كل ملف في <code>admin/</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>includes/admin-product-form.php</code> <span class="tag">Shared form</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> نموذج واحد للإنشاء والتعديل، لتقليل الاختلاف بينهما.</li>
+            <li><strong>ماذا يحتوي:</strong> CSRF، عرض الأخطاء، الحقول
+                (name, price, slug, light, care, description, image_path,
+                is_active)، قائمة <code>datalist</code> بصور المنتجات، معاينة صورة،
+                وسكربت صغير لتحديث المعاينة، وأزرار الحفظ/الإلغاء.</li>
+            <li><strong>العلاقة:</strong> يستدعيه <code>create.php</code> و
+                <code>edit.php</code> بعد تجهيز <code>$product</code>،
+                <code>$errors</code>، <code>$formAction</code>.</li>
+        </ul>
+    </article>
+
+    <!-- ============================ 8.6 SERVICES -->
+    <h3>8.6 مجلد <code>app/services/</code> — منطق الأعمال</h3>
+
+    <article class="file">
+        <h3><code>services/ProductService.php</code> <span class="tag">Catalog + CRUD</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> كل استعلامات المنتجات في مكان واحد، بدل تكرار SQL في الصفحات.</li>
+            <li><strong>ماذا يحتوي:</strong>
+                <code>catalog($filters)</code> (light/care/min/max/search مع prepared statements)،
+                <code>featured()</code>، <code>findActive()</code>،
+                <code>findActiveBySlug()</code>، <code>related()</code>،
+                <code>all()</code>، <code>find()</code>، <code>create()</code>،
+                <code>update()</code>، <code>setActive()</code>،
+                <code>counts()</code>، <code>priceBounds()</code>.</li>
+            <li><strong>العلاقة:</strong> تستخدمها الصفحات و<code>CartService</code>
+                (للتحقق من المنتج النشط) و<code>admin/products/*</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>services/CartService.php</code> <span class="tag">Session cart</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> منطق السلة والأسعار والكميات، بعيدًا عن الـ endpoints.</li>
+            <li><strong>ماذا يحتوي:</strong> <code>raw/save/clear/count</code>،
+                <code>add/update/remove</code> مع فحص المنتج والحد الأقصى،
+                و<code>summary()</code> الذي:
+                يقرأ المنتجات من MySQL دفعة واحدة، يزيل غير المتاح مع notice،
+                يحسب بالسنتات، ويعيد items/count/subtotal/notices/empty.</li>
+            <li><strong>العلاقة:</strong> تستخدمها <code>api/*</code>،
+                <code>header.php</code>، <code>checkout.php</code>،
+                و<code>OrderService</code> (لقراءة/تفريغ السلة).</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>services/OrderService.php</code> <span class="tag">Transaction</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> أهم جزء في الـ back end: تحويل السلة إلى طلب موثوق.</li>
+            <li><strong>ماذا يحتوي:</strong>
+                <code>create($customer)</code>: transaction،
+                <code>SELECT … FOR UPDATE</code>، التحقق من active، حساب
+                line totals، توليد رقم طلب فريد، إدخال <code>orders</code> ثم
+                <code>order_items</code>، commit/rollback، وتفريغ السلة بعد النجاح.
+                <code>findWithItems()</code>، <code>recent()</code>،
+                <code>updateStatus()</code>.</li>
+            <li><strong>العلاقة:</strong> يستدعي <code>db()</code> و
+                <code>CartService</code>، ويُستدعى من <code>checkout.php</code>
+                و<code>admin/orders/*</code> و<code>order-success.php</code>.</li>
+        </ul>
+    </article>
+
+    <!-- ============================ 8.7 ASSETS -->
+    <h3>8.7 مجلد <code>assets/</code> — الواجهة والأصول</h3>
+
+    <article class="file">
+        <h3><code>assets/css/app.css</code> <span class="tag">Brand layer</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> الهوية البصرية والتنسيقات التي لا تنتمي إلى Bootstrap أو Tailwind.</li>
+            <li><strong>ماذا يحتوي:</strong> متغيرات الألوان، typography، الأزرار، النماذج،
+                hero، البطاقات، الفلاتر، صفحة المنتج، السلة، checkout، الفوتر،
+                لوحة الإدارة، responsive breakpoints، و<code>prefers-reduced-motion</code>.</li>
+            <li><strong>العلاقة:</strong> يُحمّل بعد Bootstrap وTailwind في
+                <code>header.php</code>/<code>admin-header.php</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>assets/css/tailwind.src.css</code> <span class="tag">Build input</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> ملف المصدر الذي يقرأه Tailwind CLI.</li>
+            <li><strong>ماذا يحتوي:</strong> توجيهات
+                <code>@tailwind base/components/utilities</code> فقط.</li>
+            <li><strong>العلاقة:</strong> يُبنى إلى <code>tailwind.css</code>
+                عبر <code>npm run css:build</code>؛ لا يُحمّل مباشرة في الصفحات.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>assets/css/tailwind.css</code> <span class="tag tag--sand">Generated</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> الناتج المترجم الذي يُحمّل فعليًا في المتصفح، ليعمل الموقع دون Node وقت التشغيل.</li>
+            <li><strong>ماذا يحتوي:</strong> utilities المستخدمة في القوالب، بعد تعطيل preflight واستثناء
+                <code>collapse/container</code>.</li>
+            <li><strong>العلاقة:</strong> ناتج <code>tailwind.src.css</code> +
+                <code>tailwind.config.js</code>؛ لا تُعدّله يدويًا.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>assets/js/app.js</code> <span class="tag">Front-end behaviour</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> كل التفاعلات الديناميكية المطلوبة في الـ brief.</li>
+            <li><strong>ماذا يحتوي:</strong> قراءة إعدادات JSON، toasts، بناء عناصر السلة،
+                <code>renderCart</code>، <code>cartRequest</code> (fetch + CSRF)،
+                <code>mutateCart</code> (تسلسل الردود)، event delegation للأزرار
+                والـ steppers، فلاتر تلقائية وفحص نطاق السعر، والتحقق الأمامي للـ checkout.</li>
+            <li><strong>العلاقة:</strong> يُحمّل من <code>footer.php</code>؛ يتصل
+                بـ <code>api/cart-*.php</code> ويستخدم بيانات DOM من
+                <code>cart-offcanvas.php</code> و<code>product-card.php</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>assets/vendor/bootstrap/bootstrap.min.css</code><br><code>assets/vendor/bootstrap/bootstrap.bundle.min.js</code> <span class="tag tag--sand">Third-party</span></h3>
+        <ul>
+            <li><strong>لماذا وُجدا:</strong> Bootstrap 5.3.3 محليًا، ليعمل الموقع دون CDN أو إنترنت.</li>
+            <li><strong>ماذا يحتويان:</strong> CSS الكامل، وbundle الذي يشمل Popper للـ navbar/offcanvas.</li>
+            <li><strong>العلاقة:</strong> يُحمّلان في header/footer؛ لا تعدّلهما.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>assets/images/</code> <span class="tag">Local art</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> صور محلية خفيفة لكل منتج + favicon + placeholder.</li>
+            <li><strong>ماذا يحتوي:</strong>
+                <code>leaf-favicon.svg</code>، و11 صورة في
+                <code>products/</code>:
+                aloe-vera، calathea-orbifolia، fiddle-leaf-fig، golden-pothos،
+                monstera-deliciosa، peace-lily، rubber-plant، snake-plant،
+                spider-plant، zz-plant، وplaceholder.</li>
+            <li><strong>العلاقة:</strong> تُشار إليها من <code>products.image_path</code>
+                وتُعرض عبر <code>product_image()</code>؛ تُولّد عبر
+                <code>scripts/generate-product-art.js</code>.</li>
+        </ul>
+    </article>
+
+    <!-- ============================ 8.8 DATABASE -->
+    <h3>8.8 مجلد <code>database/</code> — البيانات</h3>
+
+    <article class="file">
+        <h3><code>database/schema.sql</code> <span class="tag">DDL</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> إعادة إنشاء قاعدة البيانات من الصفر بشكل قابل للتكرار.</li>
+            <li><strong>ماذا يحتوي:</strong> إنشاء قاعدة <code>urban_jungle</code>، حذف الجداول القديمة،
+                ثم <code>users</code>، <code>products</code>، <code>orders</code>،
+                <code>order_items</code> مع PK/FK/UNIQUE/CHECK/INDEX.</li>
+            <li><strong>العلاقة:</strong> يُستورد قبل <code>seed.php</code>؛
+                تستخدمه <code>scripts/reset-demo.sh</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>database/seed.php</code> <span class="tag">Seed data</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> إنشاء حساب المسؤول و10 منتجات جاهزة للعرض والاختبار.</li>
+            <li><strong>ماذا يحتوي:</strong> حماية CLI، قراءة بيانات الاتصال من البيئة،
+                إنشاء admin باستخدام <code>password_hash()</code> إن لم يكن موجودًا،
+                وإدخال/تحديث المنتجات بـ <code>ON DUPLICATE KEY UPDATE</code> حسب الـ slug.</li>
+            <li><strong>العلاقة:</strong> يستخدم <code>config.php</code> و<code>database.php</code>؛
+                يُستدعى من <code>reset-demo.sh</code>.</li>
+        </ul>
+    </article>
+
+    <!-- ============================ 8.9 SCRIPTS -->
+    <h3>8.9 مجلد <code>scripts/</code> — أدوات التطوير والتسليم</h3>
+
+    <article class="file">
+        <h3><code>scripts/generate-product-art.js</code> <span class="tag">Generator</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> توليد 11 صورة SVG متناسقة بدل صور خارجية أو ثنائية كبيرة.</li>
+            <li><strong>ماذا يحتوي:</strong> دوال رسم (leaf، pot، stage)، تعريف كل نبات،
+                ثم كتابة الملفات إلى <code>assets/images/products/</code> وfavicon.</li>
+            <li><strong>العلاقة:</strong> ينتج الأصول التي يستخدمها الكتالوج؛ لا يعمل وقت التشغيل.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>scripts/reset-demo.sh</code> <span class="tag">Demo reset</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> إعادة قاعدة البيانات لحالة نظيفة قبل العرض أو الاختبار.</li>
+            <li><strong>ماذا يحتوي:</strong> تأكيد تفاعلي أو <code>--yes</code>،
+                بناء أوامر MySQL من متغيرات البيئة (host/port أو socket)،
+                استيراد <code>schema.sql</code>، تشغيل <code>seed.php</code>،
+                وطباعة الأعداد النهائية.</li>
+            <li><strong>العلاقة:</strong> يستدعي ملفات <code>database/</code>؛ يجب تشغيله من جذر المشروع.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>scripts/package-submission.sh</code> <span class="tag">Packaging</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> إنشاء أرشيف تسليم نظيف دون ملفات ضخمة أو أسرار.</li>
+            <li><strong>ماذا يحتوي:</strong> يبني <code>dist/&lt;name&gt;.zip</code>،
+                يستثني <code>.git</code>، <code>node_modules</code>،
+                <code>dist</code>، <code>.env</code>، السجلات و<code>.DS_Store</code>،
+                يتحقق من الأرشيف ويفشل إن دخلت ملفات ممنوعة، ويولد SHA-256.</li>
+            <li><strong>العلاقة:</strong> يقرأ المشروع كاملًا؛ ناتجه هو ملف التسليم.</li>
+        </ul>
+    </article>
+
+    <!-- ============================ 8.10 DOCS -->
+    <h3>8.10 مجلد <code>docs/</code> — التوثيق</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>الملف</th><th>لماذا وُجد / ماذا يحتوي</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><code>docs/Urban_Jungle_Plant_Shop_PRD.docx</code></td>
+                    <td>ملف الـ PRD الأصلي للمشروع: النطاق، المتطلبات، نموذج البيانات، معايير القبول.</td>
+                </tr>
+                <tr>
+                    <td><code>docs/setup.md</code></td>
+                    <td>دليل التركيب: المتطلبات، إنشاء القاعدة، seed، متغيرات البيئة، XAMPP/MAMP، التشغيل، الأخطاء الشائعة، إعادة الضبط.</td>
+                </tr>
+                <tr>
+                    <td><code>docs/test-cases.md</code></td>
+                    <td>سيناريوهات القبول AT-01…AT-12، فحوصات الأمان، ثوابت قاعدة البيانات، وقائمة Done.</td>
+                </tr>
+                <tr>
+                    <td><code>docs/submission-checklist.md</code></td>
+                    <td>قائمة تحقق نهائية قبل التسليم والعرض: الكود، القاعدة، التوثيق، الأمان، التغليف.</td>
+                </tr>
+                <tr>
+                    <td><code>docs/discussion/README.md</code></td>
+                    <td>فهرس حزمة المناقشة وخطة عرض 12 دقيقة.</td>
+                </tr>
+                <tr>
+                    <td><code>docs/discussion/01-elevator-pitch.md</code></td>
+                    <td>مقدمة 30/90 ثانية، المستخدمون، النطاق، ورسالة المشروع.</td>
+                </tr>
+                <tr>
+                    <td><code>docs/discussion/02-demo-script.md</code></td>
+                    <td>سيناريو عرض عملي بالنقرات والنتائج المتوقعة وخطة استرداد عند الفشل.</td>
+                </tr>
+                <tr>
+                    <td><code>docs/discussion/03-architecture-and-code-tour.md</code></td>
+                    <td>شرح معماري إنجليزي مع مراجع الملفات والأسطر وقرارات التصميم.</td>
+                </tr>
+                <tr>
+                    <td><code>docs/discussion/04-viva-questions.md</code></td>
+                    <td>50 سؤالًا متوقعًا وإجابات مختصرة (أمان، قاعدة بيانات، واجهة، قيود).</td>
+                </tr>
+                <tr>
+                    <td><code>docs/discussion/05-rubric-evidence.md</code></td>
+                    <td>ربط أوزان تقييم CET214 بالأدلة والملفات ولحظات العرض.</td>
+                </tr>
+                <tr>
+                    <td><code>docs/discussion/06-limitations-and-next-steps.md</code></td>
+                    <td>القيود الحالية، الديون التقنية، وخطة التطوير المستقبلية.</td>
+                </tr>
+                <tr>
+                    <td><code>docs/discussion/07-cheat-sheet.md</code></td>
+                    <td>ورقة مراجعة من صفحة واحدة: أوامر، روابط، أرقام، أخطاء شائعة.</td>
+                </tr>
+                <tr>
+                    <td><code>docs/discussion/08-slide-outline.md</code></td>
+                    <td>هيكل عرض تقديمي 10 شرائح (و5 شرائح مختصرة).</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>docs/screenshots/</h4>
+    <p>
+        سبع صور توثّق الحالة النهائية: <code>mobile-home.png</code>،
+        <code>mobile-shop-filtered.png</code>، <code>desktop-cart.png</code>،
+        <code>desktop-checkout.png</code>، <code>desktop-order-success.png</code>،
+        <code>desktop-admin-products.png</code>، <code>desktop-admin-orders.png</code>.
+        تُستخدم كدليل في التسليم وكخطة بديلة إذا تعطّل العرض الحي.
+    </p>
+
+    <!-- ============================ 8.11 ROOT CONFIG -->
+    <h3>8.11 ملفات الإعداد في الجذر</h3>
+
+    <article class="file">
+        <h3><code>README.md</code> <span class="tag tag--sand">Documentation</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> أول ملف يقرأه أي شخص: ما المشروع، ميزاته، تشغيله، بنيته، أمانه.</li>
+            <li><strong>ماذا يحتوي:</strong> نظرة عامة، الميزات، المتطلبات، Quick start،
+                شجرة المشروع، ملاحظات الأمان، Design tokens، إعادة بناء الأصول، حزمة المناقشة والتسليم.</li>
+            <li><strong>العلاقة:</strong> يشير إلى <code>docs/setup.md</code>،
+                <code>docs/test-cases.md</code>، <code>docs/discussion/</code>، والـ scripts.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>package.json</code> / <code>package-lock.json</code> <span class="tag tag--sand">Build config</span></h3>
+        <ul>
+            <li><strong>لماذا وُجدا:</strong> تثبيت Tailwind وإتاحة أوامر بناء CSS.</li>
+            <li><strong>ماذا يحتويان:</strong> script <code>css:build</code> و<code>css:watch</code>،
+                devDependency <code>tailwindcss</code>، وقفل النسخة الدقيق.</li>
+            <li><strong>العلاقة:</strong> يقرأهما npm فقط؛ لا يحتاجهما التطبيق وقت التشغيل لأن <code>tailwind.css</code> مبني ومحفوظ.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>tailwind.config.js</code> <span class="tag tag--sand">Build config</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> تحديد ما يفحصه Tailwind وكيف يبني utilities دون تعارض مع Bootstrap.</li>
+            <li><strong>ماذا يحتوي:</strong> <code>content</code> (كل ملفات PHP/JS)،
+                <code>preflight: false</code>، <code>blocklist: ['collapse','container']</code>،
+                ألوان العلامة، الخطوط، والظلال.</li>
+            <li><strong>العلاقة:</strong> يقرأه Tailwind CLI عند بناء <code>tailwind.css</code>.</li>
+        </ul>
+    </article>
+
+    <article class="file">
+        <h3><code>.gitignore</code> <span class="tag tag--sand">Git config</span></h3>
+        <ul>
+            <li><strong>لماذا وُجد:</strong> منع إدخال الملفات الضخمة أو الحساسة إلى Git.</li>
+            <li><strong>ماذا يحتوي:</strong> <code>node_modules/</code>، <code>dist/</code>،
+                <code>.env</code>، السجلات، <code>.DS_Store</code>، ورفع الملفات المؤقتة.</li>
+            <li><strong>العلاقة:</strong> يقرأه Git فقط؛ لا علاقة له بتشغيل التطبيق.</li>
+        </ul>
+    </article>
+
+    <div class="note">
+        <strong>ملاحظة عن <code>dist/</code>:</strong> مجلد ناتج التغليف
+        (<code>dist/urban-jungle-submission.zip</code>) لا يُعد ملفًا مصدريًا؛
+        يُنشأ عند الطلب عبر <code>scripts/package-submission.sh</code> ومستثنى من Git.
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="flows-detail">
+    <h2>9. سلاسل التنفيذ بالتفصيل</h2>
+
+    <h3>9.1 من النقرة إلى السلة: الملفات بالترتيب</h3>
+    <ol>
+        <li><code>app/includes/product-card.php</code> أو <code>product.php</code> يضع
+            <code>data-add-to-cart="3"</code>.</li>
+        <li><code>assets/js/app.js</code> يلتقط النقرة (event delegation) ويقرأ الكمية.</li>
+        <li>يرسل <code>fetch</code> إلى <code>api/cart-add.php</code> مع
+            <code>X-CSRF-Token</code>.</li>
+        <li><code>api/cart-add.php</code> ← <code>app/bootstrap.php</code> ←
+            <code>csrf.php</code> يتحقق من التوكن.</li>
+        <li><code>CartService::add()</code> ← <code>ProductService::findActive()</code>
+            يتأكد أن المنتج نشط.</li>
+        <li>يعدل <code>$_SESSION['cart']</code>.</li>
+        <li><code>CartService::summary()</code> يقرأ الأسعار الحالية ويحسب الإجمالي.</li>
+        <li>يرجع JSON؛ <code>app.js</code> يحدّث <code>#cartCount</code>،
+            <code>#cartItems</code>، <code>#cartSubtotal</code>، والحالة الفارغة.</li>
+    </ol>
+
+    <h3>9.2 من النموذج إلى الطلب: الملفات بالترتيب</h3>
+    <ol>
+        <li><code>checkout.php</code> (POST) ← <code>csrf.php</code>.</li>
+        <li><code>validation.php</code> يتحقق من الحقول.</li>
+        <li><code>CartService::summary()</code> يعيد مطابقة السلة مع المنتجات النشطة.</li>
+        <li><code>OrderService::create()</code>:
+            <ul>
+                <li>يبدأ <strong>transaction</strong>.</li>
+                <li>يقفل صفوف المنتجات بـ <code>SELECT ... FOR UPDATE</code>.</li>
+                <li>يحسب <code>unit_price × quantity</code> لكل بند.</li>
+                <li>يولد <code>order_number</code> فريدًا.</li>
+                <li>يكتب <code>orders</code> ثم <code>order_items</code>.</li>
+                <li><strong>commit</strong> أو <strong>rollback</strong>.</li>
+            </ul>
+        </li>
+        <li>يحفظ <code>last_order_id</code> في الجلسة.</li>
+        <li><code>CartService::clear()</code>.</li>
+        <li>redirect إلى <code>order-success.php</code> (PRG).</li>
+        <li>الصفحة تقرأ <code>OrderService::findWithItems()</code> وتعرض المرجع.</li>
+    </ol>
+
+    <h3>9.3 من تسجيل الدخول إلى تعديل منتج</h3>
+    <ol>
+        <li><code>admin/login.php</code> ← <code>csrf</code> ← <code>attempt_admin_login()</code>.</li>
+        <li><code>password_verify()</code> ← <code>session_regenerate_id(true)</code>.</li>
+        <li>redirect إلى <code>admin/products/index.php</code>.</li>
+        <li>كل صفحة إدارية تبدأ بـ <code>require_admin()</code>.</li>
+        <li><code>create.php</code>/<code>edit.php</code> ← <code>csrf</code> ←
+            <code>validate_product_input()</code> ← <code>ProductService</code>.</li>
+        <li>flash + redirect (PRG)، فيظهر التغيير في المتجر مباشرة.</li>
+    </ol>
+
+    <h3>9.4 من الفلتر إلى النتيجة</h3>
+    <ol>
+        <li><code>shop.php</code> يقرأ <code>$_GET</code>.</li>
+        <li><code>catalog_filters()</code> يتحقق من القيم ويصحح النطاق.</li>
+        <li><code>ProductService::catalog()</code> يبني
+            <code>WHERE is_active = 1</code> + شروط light/care/price/search
+            باستخدام <strong>prepared statement</strong>.</li>
+        <li>النتيجة تُعرض عبر <code>product-card.php</code>، أو تظهر
+            <strong>empty state</strong> مع زر إعادة ضبط.</li>
+    </ol>
+</section>
+
+<!-- ============================================================ -->
+<section id="security">
+    <h2>10. الأمان: التهديد والحماية والملف</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>التهديد</th><th>الحماية</th><th>أين في الكود</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>SQL Injection</strong></td>
+                    <td>Prepared statements، وعدم دمج مدخلات المستخدم في SQL.</td>
+                    <td><code>database.php</code> + كل الخدمات</td>
+                </tr>
+                <tr>
+                    <td><strong>XSS</strong></td>
+                    <td><code>e()</code> / <code>htmlspecialchars</code> للـ HTML،
+                        و<code>textContent</code> في JS.</td>
+                    <td><code>functions.php</code> + <code>app.js</code></td>
+                </tr>
+                <tr>
+                    <td><strong>CSRF</strong></td>
+                    <td>توكن لكل جلسة، حقل مخفي للنماذج و<code>X-CSRF-Token</code> للـ JSON،
+                        ومقارنة <code>hash_equals</code>؛ 419 عند الفشل.</td>
+                    <td><code>csrf.php</code> + النماذج + API</td>
+                </tr>
+                <tr>
+                    <td><strong>Password theft</strong></td>
+                    <td><code>password_hash</code> / <code>password_verify</code>، ولا كلمات مرور خام.</td>
+                    <td><code>seed.php</code> + <code>auth.php</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Session fixation</strong></td>
+                    <td>تجديد معرف الجلسة بعد الدخول، وكوكيز HttpOnly/SameSite.</td>
+                    <td><code>auth.php</code> + <code>bootstrap.php</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Broken authorization</strong></td>
+                    <td><code>require_admin()</code> على كل صفحة/endpoint إداري؛ إخفاء الروابط ليس حماية.</td>
+                    <td><code>auth.php</code> + <code>admin/**</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Price tampering</strong></td>
+                    <td>إعادة قراءة السعر من MySQL داخل transaction؛ تجاهل أي total مرسل.</td>
+                    <td><code>OrderService.php</code></td>
+                </tr>
+                <tr>
+                    <td><strong>IDOR على الطلبات</strong></td>
+                    <td>صفحة التأكيد تقرأ <code>last_order_id</code> من الجلسة فقط، لا من URL.</td>
+                    <td><code>order-success.php</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Quantity manipulation</strong></td>
+                    <td>الخادم يرفض 0/السالب/غير الصحيح/أكبر من 10 ويحدد الحد الأقصى.</td>
+                    <td><code>CartService.php</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Inactive product order</strong></td>
+                    <td>فحص <code>is_active</code> عند الإضافة وعند الـ checkout.</td>
+                    <td><code>CartService</code> + <code>OrderService</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Path traversal / unsafe image</strong></td>
+                    <td>قائمة بيضاء لمسار الصور + fallback للـ placeholder.</td>
+                    <td><code>validation.php</code> + <code>functions.php</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Destructive deletion</strong></td>
+                    <td>Soft delete عبر <code>is_active</code> للحفاظ على تاريخ الطلبات.</td>
+                    <td><code>products/deactivate.php</code> + <code>ProductService</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Error leakage</strong></td>
+                    <td>تسجيل الأخطاء في السجل وإظهار رسائل آمنة؛ <code>APP_DEBUG</code> محلي فقط.</td>
+                    <td><code>bootstrap.php</code> + <code>OrderService</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Direct source download</strong></td>
+                    <td>حجب <code>app/</code>، <code>database/</code>، <code>docs/</code>،
+                        <code>.git</code>، <code>.env</code>.</td>
+                    <td><code>router.php</code> + <code>.htaccess</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Clickjacking / sniffing</strong></td>
+                    <td>رؤوس <code>X-Frame-Options</code>، <code>X-Content-Type-Options</code>،
+                        <code>Referrer-Policy</code>.</td>
+                    <td><code>bootstrap.php</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Direct admin endpoint calls</strong></td>
+                    <td>جميع الكتابات POST فقط + جلسة + CSRF، وليس إخفاء رابط.</td>
+                    <td><code>admin/**</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>10.1 قيود أمنية يجب الاعتراف بها</h3>
+    <ul>
+        <li>لا يوجد Rate Limiting حقيقي لتسجيل الدخول؛ فقط تأخير صغير ورسالة عامة.</li>
+        <li>لا يوجد Session idle timeout مخصص للإدارة.</li>
+        <li>لا يوجد CSP (Content-Security-Policy) كامل بسبب بعض الأنماط/السكربتات المضمنة.</li>
+        <li>لا يوجد سجل تدقيق (audit log) لتغييرات المسؤول.</li>
+        <li>لا يوجد idempotency key للـ checkout؛ نعتمد على PRG + تفريغ السلة.</li>
+    </ul>
+    <p class="muted">
+        هذه ليست ثغرات مخفية؛ هي قرارات نطاق موثقة في
+        <code>docs/discussion/06-limitations-and-next-steps.md</code>.
+    </p>
+</section>
+
+<!-- ============================================================ -->
+<section id="frontend">
+    <h2>11. الواجهة والتصميم والوصولية</h2>
+
+    <h3>11.1 تقسيم العمل بين Bootstrap وTailwind</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>التقنية</th><th>تستخدم في</th><th>تجنّب</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td>Bootstrap</td>
+                    <td>Grid، navbar، offcanvas، النماذج، الأزرار، الجداول، التنبيهات.</td>
+                    <td>تجاوز كل تفاصيله بـ CSS عام.</td>
+                </tr>
+                <tr>
+                    <td>Tailwind</td>
+                    <td>بطاقات المنتجات، المسافات، الأحجام، الألوان، الظلال.</td>
+                    <td>تطبيق utilities متعارضة على مكونات Bootstrap دون اختبار.</td>
+                </tr>
+                <tr>
+                    <td>Custom CSS</td>
+                    <td>الهوية (tokens)، الخطوط، الحالات، focus، responsive refinements.</td>
+                    <td>تكرار مجموعات كبيرة من utilities.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>11.2 الهوية البصرية</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Token</th><th>القيمة</th><th>الاستخدام</th></tr></thead>
+            <tbody>
+                <tr><td>Primary green</td><td><code>#2F6B4F</code></td><td>الأزرار والروابط والحالات النشطة.</td></tr>
+                <tr><td>Deep navy</td><td><code>#17324D</code></td><td>العناوين، الفوتر، رأس الإدارة.</td></tr>
+                <tr><td>Soft background</td><td><code>#F4F7F5</code></td><td>خلفيات الأقسام والبطاقات.</td></tr>
+                <tr><td>Border neutral</td><td><code>#D9E2DC</code></td><td>الحدود والفواصل.</td></tr>
+                <tr><td>Warm accent</td><td><code>#C49A52</code></td><td>لمسات صغيرة، لا للنصوص الحرجة.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>11.3 التصميم المتجاوب (Responsive)</h3>
+    <ul>
+        <li>Bootstrap grid: بطاقات 1 → 2 → 3 أعمدة حسب العرض.</li>
+        <li>Hero يتحول من عمودين إلى عمود واحد.</li>
+        <li>لوحة الفلاتر تصبح بعرض كامل أعلى النتائج.</li>
+        <li>زر السلة يبقى مرئيًا على الجوال، وروابط التنقل تُطوى.</li>
+        <li>تم اختبار 360 / 768 / 1280 px والتأكد من عدم وجود
+            <strong>horizontal scroll</strong>.</li>
+    </ul>
+
+    <h3>11.4 الوصولية (Accessibility)</h3>
+    <ul>
+        <li>Skip link + landmarks: <code>header/nav/main/footer</code>.</li>
+        <li>كل حقل له <code>&lt;label for&gt;</code>، والفلاتر داخل
+            <code>fieldset/legend</code>.</li>
+        <li>حالات focus واضحة، و<code>aria-live</code> للسلة والتنبيهات.</li>
+        <li>Offcanvas من Bootstrap يدعم focus trap و<code>Escape</code>.</li>
+        <li>Alt text للصور، و<code>prefers-reduced-motion</code> لتقليل الحركة.</li>
+        <li>أخطاء النموذج مرتبطة بالحقول وتُعلن للمستخدم.</li>
+    </ul>
+
+    <h3>11.5 دور JavaScript</h3>
+    <p>
+        JavaScript يحسّن التجربة ولا يملك الحقيقة. الفلاتر تعمل كـ GET form حتى
+        بدونه، بينما السلة تحتاج JS لأن الـ brief يطلب تحديثات ديناميكية. كل
+        استجابة API تحتوي السلة كاملة، و<code>app.js</code> يرسمها، مع حماية من
+        وصول الردود بترتيب خاطئ عبر <strong>sequence counter</strong>.
+    </p>
+</section>
+
+<!-- ============================================================ -->
+<section id="run">
+    <h2>12. التشغيل والاختبار</h2>
+
+    <h3>12.1 المتطلبات</h3>
+    <ul>
+        <li>PHP 8.1+ مع <code>pdo_mysql</code> و<code>mbstring</code>.</li>
+        <li>MySQL 8+ أو MariaDB 10.4+.</li>
+        <li>Node.js 18+ فقط إذا أردت إعادة بناء Tailwind (الـ CSS مبني ومحفوظ).</li>
+    </ul>
+
+    <h3>12.2 خطوات التشغيل</h3>
+<pre>
+# 1) إنشاء الجداول
+mysql -u root -p &lt; database/schema.sql
+
+# 2) إنشاء admin + 10 منتجات
+php database/seed.php
+
+# 3) تشغيل الخادم مع router الحماية
+php -S 127.0.0.1:8000 router.php
+</pre>
+
+    <p>
+        الاتصال يُضبط عبر متغيرات البيئة:
+        <code>DB_HOST</code>، <code>DB_PORT</code>، <code>DB_NAME</code>،
+        <code>DB_USER</code>، <code>DB_PASS</code>، أو <code>DB_SOCKET</code>.
+        ويمكن ضبط <code>APP_BASE_URL</code> عند التشغيل داخل مجلد فرعي،
+        و<code>APP_CURRENCY</code>، و<code>APP_MAX_CART_QTY</code>،
+        و<code>APP_DEBUG</code>.
+    </p>
+
+    <h3>12.3 إعادة الضبط والتغليف</h3>
+<pre>
+./scripts/reset-demo.sh --yes
+./scripts/package-submission.sh
+</pre>
+    <p>
+        الأول يعيد قاعدة البيانات إلى 10 منتجات و0 طلبات، والثاني يبني
+        <code>dist/urban-jungle-submission.zip</code> مع التحقق وSHA-256.
+    </p>
+
+    <h3>12.4 الاختبار</h3>
+    <ul>
+        <li><strong>Manual component checks:</strong> النماذج، الفلاتر، السلة، الـ offcanvas، الاستجابة.</li>
+        <li><strong>Scripted browser:</strong> سيناريوهات آلية أثناء التطوير للتحقق من المسار الكامل.</li>
+        <li><strong>PHP/server:</strong> التحقق، الصلاحيات، الجلسات، الحسابات، rollback.</li>
+        <li><strong>Database:</strong> القيود، الفهارس، تطابق الإجماليات، snapshots.</li>
+        <li><strong>End-to-end:</strong> Browse → Filter → Cart → Checkout → Confirmation → Admin.</li>
+    </ul>
+    <p>
+        الأدلة موجودة في <code>docs/test-cases.md</code> و
+        <code>docs/screenshots/</code>. أبرز النتائج: 10 منتجات، فلتر Low = 2،
+        فلتر مركب = 1، إجمالي السلة يتحدث، الطلب يُحفظ بمرجع، السلة تُفرّغ،
+        ومنتج موقوف لا يمكن طلبه.
+    </p>
+</section>
+
+<!-- ============================================================ -->
+<section id="limits">
+    <h2>13. القيود والتطوير المستقبلي</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>المجال</th><th>الحالة الحالية</th><th>الخطوة التالية</th></tr></thead>
+            <tbody>
+                <tr><td>Payments</td><td>لا توجد بوابة دفع؛ يُسجل الطلب فقط.</td><td>Stripe/PayPal + webhooks + تسوية.</td></tr>
+                <tr><td>Email</td><td>تأكيد على الشاشة فقط.</td><td>SMTP + قوالب بريد + إعادة محاولة.</td></tr>
+                <tr><td>Accounts</td><td>Guest checkout فقط.</td><td>تسجيل/دخول العملاء + سجل الطلبات.</td></tr>
+                <tr><td>Uploads</td><td>مسار صورة مُدار يدويًا.</td><td>رفع آمن مع MIME/size وأسماء عشوائية.</td></tr>
+                <tr><td>Stock</td><td>لا يوجد عدّ للمخزون.</td><td>عمود stock + خصم داخل transaction.</td></tr>
+                <tr><td>Search</td><td><code>LIKE '%term%'</code>.</td><td>FULLTEXT أو محرك بحث.</td></tr>
+                <tr><td>Pagination</td><td>كل المنتجات في صفحة.</td><td>LIMIT/OFFSET مع الحفاظ على الفلاتر.</td></tr>
+                <tr><td>Tests</td><td>يدوي + سكربتات قبول.</td><td>PHPUnit للخدمات + اختبار متصفح ثابت.</td></tr>
+                <tr><td>Security extras</td><td>لا Rate Limiting كامل ولا CSP.</td><td>Throttling، CSP nonces، session timeout، audit log.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="warn">
+        <strong>الإجابة الجاهزة:</strong> «المشروع ليس Production-Ready، لكنه
+        يطبق مبادئ الإنتاج المهمة: prepared statements، تشفير كلمات المرور، CSRF،
+        معاملات، وأسعار يتحكم بها الخادم. الخطوات التالية موثقة وليست مخفية.»
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="glossary">
+    <h2>14. قاموس المصطلحات</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>English</th><th>المعنى بالعربية</th><th>أين يظهر</th></tr></thead>
+            <tbody>
+                <tr><td>Entry point</td><td>نقطة الدخول</td><td><code>index.php</code>، <code>bootstrap.php</code></td></tr>
+                <tr><td>Request / Response</td><td>الطلب / الاستجابة</td><td>كل صفحة وAPI</td></tr>
+                <tr><td>Session</td><td>جلسة المستخدم على الخادم</td><td><code>bootstrap.php</code>، السلة</td></tr>
+                <tr><td>Cookie</td><td>ملف تعريف ارتباط يحمل معرف الجلسة</td><td><code>bootstrap.php</code></td></tr>
+                <tr><td>Cart</td><td>سلة المشتريات</td><td><code>CartService</code>، offcanvas</td></tr>
+                <tr><td>Checkout</td><td>إتمام الشراء</td><td><code>checkout.php</code></td></tr>
+                <tr><td>Order</td><td>طلب</td><td><code>orders</code></td></tr>
+                <tr><td>Order item</td><td>بند داخل الطلب</td><td><code>order_items</code></td></tr>
+                <tr><td>Snapshot</td><td>نسخة وقت الشراء (الاسم/السعر)</td><td><code>order_items</code></td></tr>
+                <tr><td>Transaction</td><td>معاملة ذرّية (كلها أو لا شيء)</td><td><code>OrderService</code></td></tr>
+                <tr><td>Rollback</td><td>التراجع عن المعاملة عند الفشل</td><td><code>OrderService</code></td></tr>
+                <tr><td>Row locking</td><td>قفل صفوف لمنع التزامن الخاطئ</td><td><code>SELECT ... FOR UPDATE</code></td></tr>
+                <tr><td>Prepared statement</td><td>استعلام مُعد مسبقًا يمنع الحقن</td><td>كل الخدمات</td></tr>
+                <tr><td>Validation</td><td>التحقق من المدخلات</td><td><code>validation.php</code></td></tr>
+                <tr><td>Escaping</td><td>تهريب النصوص قبل عرضها</td><td><code>e()</code></td></tr>
+                <tr><td>CSRF</td><td>تزوير الطلبات عبر المواقع</td><td><code>csrf.php</code></td></tr>
+                <tr><td>Authentication</td><td>التحقق من هوية المستخدم</td><td><code>auth.php</code></td></tr>
+                <tr><td>Authorization</td><td>التحقق من صلاحية الوصول</td><td><code>require_admin()</code></td></tr>
+                <tr><td>Password hash</td><td>بصمة كلمة المرور</td><td><code>users.password_hash</code></td></tr>
+                <tr><td>Soft delete</td><td>حذف ناعم عبر تعطيل السجل</td><td><code>is_active</code></td></tr>
+                <tr><td>CRUD</td><td>إنشاء/قراءة/تعديل/حذف</td><td>لوحة الإدارة</td></tr>
+                <tr><td>Filter</td><td>فلتر</td><td><code>shop.php</code></td></tr>
+                <tr><td>Empty state</td><td>حالة لا توجد نتائج/سلة فارغة</td><td>الصفحات</td></tr>
+                <tr><td>Flash message</td><td>رسالة تظهر مرة واحدة بعد redirect</td><td><code>functions.php</code></td></tr>
+                <tr><td>Post/Redirect/Get</td><td>منع تكرار الإرسال بعد التحديث</td><td>checkout/admin</td></tr>
+                <tr><td>Responsive</td><td>تصميم يتكيف مع الشاشات</td><td><code>app.css</code></td></tr>
+                <tr><td>Accessibility</td><td>إتاحة الاستخدام للجميع</td><td>HTML + CSS</td></tr>
+                <tr><td>Utility class</td><td>كلاس CSS صغير الغرض</td><td>Tailwind</td></tr>
+                <tr><td>Offcanvas</td><td>لوحة جانبية منزلقة</td><td>سلة Bootstrap</td></tr>
+                <tr><td>Seed data</td><td>بيانات تجريبية قابلة للتكرار</td><td><code>seed.php</code></td></tr>
+                <tr><td>Idempotency</td><td>أثر العملية نفسه لو تكررت</td><td>غير منفذ بالكامل</td></tr>
+                <tr><td>Rate limiting</td><td>تحديد معدل المحاولات</td><td>غير منفذ (قيد)</td></tr>
+                <tr><td>Dependency</td><td>اعتمادية بين ملف/مكتبة</td><td>Bootstrap/Tailwind</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="edit-map">
+    <h2>15. أريد تعديل شيء… أين أذهب؟</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>إذا أردت…</th><th>افتح</th><th>وابحث عن</th></tr></thead>
+            <tbody>
+                <tr><td>تغيير اسم المتجر أو العملة</td><td><code>app/config/config.php</code></td><td><code>APP_NAME</code>، <code>CURRENCY_SYMBOL</code></td></tr>
+                <tr><td>تغيير اتصال قاعدة البيانات</td><td><code>app/config/database.php</code></td><td><code>DB_HOST</code>، <code>db()</code></td></tr>
+                <tr><td>زيادة حد الكمية</td><td><code>config.php</code> + <code>CartService</code></td><td><code>MAX_CART_QUANTITY</code></td></tr>
+                <tr><td>تغيير ألوان الموقع</td><td><code>assets/css/app.css</code></td><td><code>:root</code></td></tr>
+                <tr><td>تعديل بطاقة المنتج</td><td><code>app/includes/product-card.php</code></td><td>كلاسات البطاقة</td></tr>
+                <tr><td>تعديل منطق السلة</td><td><code>app/services/CartService.php</code></td><td><code>add/update/summary</code></td></tr>
+                <tr><td>تعديل الـ checkout</td><td><code>checkout.php</code> + <code>OrderService.php</code></td><td><code>create()</code></td></tr>
+                <tr><td>إضافة فلتر جديد</td><td><code>ProductService::catalog()</code> + <code>shop.php</code> + <code>schema.sql</code></td><td><code>WHERE</code>، <code>$_GET</code></td></tr>
+                <tr><td>تعديل قواعد التحقق</td><td><code>app/includes/validation.php</code></td><td><code>validate_*</code></td></tr>
+                <tr><td>إضافة صفحة إدارية</td><td><code>admin/</code> + <code>auth.php</code></td><td><code>require_admin()</code></td></tr>
+                <tr><td>تعديل تصميم الفوتر</td><td><code>app/includes/footer.php</code></td><td><code>site-footer</code></td></tr>
+                <tr><td>تعديل رسائل الخطأ</td><td><code>functions.php</code> / الصفحات</td><td><code>flash()</code>، <code>invalid-feedback</code></td></tr>
+                <tr><td>إضافة منتج جديد يدويًا</td><td><code>database/seed.php</code></td><td><code>$products</code></td></tr>
+                <tr><td>إعادة بناء Tailwind</td><td><code>tailwind.config.js</code> + npm</td><td><code>npm run css:build</code></td></tr>
+                <tr><td>حماية مسار جديد</td><td><code>router.php</code> + <code>.htaccess</code></td><td><code>$blockedPrefixes</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="summary">
+    <h2>16. الخلاصة النهائية للعرض</h2>
+
+    <p>
+        Urban Jungle ليس واجهة مقلدة؛ هو مسار كامل من التصفح إلى الطلب:
+        <strong>catalog → filters → product → session cart → checkout → transaction
+        → confirmation → admin</strong>. كل خطوة مرتبطة بملفات واضحة، وكل قرار
+        أمني له مكان محدد في الكود.
+    </p>
+
+    <div class="grid2">
+        <div class="card">
+            <h4>ما يجب أن تتذكره</h4>
+            <ul>
+                <li>الخادم يملك السلة والأسعار والصلاحيات.</li>
+                <li>الطلب وبنوده يُكتبان في <strong>transaction</strong> واحدة.</li>
+                <li>المنتجات تُعطّل ولا تُحذف، حفاظًا على التاريخ.</li>
+                <li>كل كتابة إدارية: POST + session + CSRF.</li>
+                <li>Bootstrap للبنية، Tailwind للبطاقات، وapp.css للهوية.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>الجمل الثلاث للختام</h4>
+            <ol>
+                <li>«الخادم هو المصدر الوحيد للحقيقة في السلة والأسعار.»</li>
+                <li>«الـ checkout يعيد التحقق ويقفل الصفوف ويكتب الطلب في معاملة واحدة.»</li>
+                <li>«لوحة الإدارة محمية على الخادم، وكل عملية كتابة محمية بـ CSRF.»</li>
+            </ol>
+        </div>
+    </div>
+
+    <h3>ترتيب ملفات المشروع في ذهنك</h3>
+<pre>
+data        : database/schema.sql → seed.php
+core        : config → database → functions/csrf/validation/auth
+business    : ProductService → CartService → OrderService
+storefront  : index / shop / product / checkout / order-success
+cart API    : api/cart-add / update / remove / summary
+admin UI    : admin/login → products CRUD → orders
+presentation: header/footer/partials + app.css + app.js
+quality     : tests, docs, screenshots, discussion pack
+</pre>
+
+    <p class="muted">
+        نهاية الدليل. للتفاصيل الإنجليزية والمراجع الدقيقة، راجع
+        <code>docs/discussion/03-architecture-and-code-tour.md</code>،
+        وللتحضير السريع راجع <code>docs/discussion/07-cheat-sheet.md</code>.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    Urban Jungle Plant Shop · CET214 Web Programming · دليل المشروع الكامل بالعربية
+</footer>
+
+</body>
+</html>
